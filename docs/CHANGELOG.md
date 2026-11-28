@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0003] Concluir e reabrir tarefa — 2026-11-28
+
+- **Plano:** [docs/plans/done/0003-concluir-e-reabrir-tarefa.md](plans/done/0003-concluir-e-reabrir-tarefa.md)
+- **Cobre:** US-003.CA-01, US-003.CA-02, US-003.CA-03, US-003.CA-04, US-002.CA-02
+- **Resumo:** Cada tarefa da lista ganha um botão "Concluir"/"Reabrir" (POST com CSRF em `/tarefas/<id>/alternar`) que alterna o estado e redireciona (303) preservando o filtro. A lista mostra visualmente se a tarefa está concluída ou pendente. Ids inexistentes retornam a página 404 "Tarefa não encontrada.".
+
 ## [0002] Criar e listar tarefas — 2026-11-28
 
 - **Plano:** [docs/plans/done/0002-criar-e-listar-tarefas.md](plans/done/0002-criar-e-listar-tarefas.md)

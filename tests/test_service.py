@@ -32,3 +32,21 @@ def test_normalizar_filtro_valido(valor):
 @pytest.mark.parametrize("valor", [None, "", "xyz"])
 def test_normalizar_filtro_invalido(valor):
     assert service.normalizar_filtro(valor) == "todas"
+
+
+def _valor_concluida(tarefa_id):
+    return next(t["concluida"] for t in service.listar_tarefas() if t["id"] == tarefa_id)
+
+
+def test_alternar_tarefa(app):
+    with app.app_context():
+        tarefa_id = service.criar_tarefa("a")
+        assert service.alternar_tarefa(tarefa_id) is True
+        assert _valor_concluida(tarefa_id) == 1
+        assert service.alternar_tarefa(tarefa_id) is True
+        assert _valor_concluida(tarefa_id) == 0
+
+
+def test_alternar_tarefa_inexistente(app):
+    with app.app_context():
+        assert service.alternar_tarefa(999) is False

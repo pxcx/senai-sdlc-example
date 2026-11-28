@@ -25,3 +25,11 @@ Feature: Listar tarefas
     Given que existe a tarefa pendente "<script>alert(1)</script>"
     When eu acesso a página principal
     Then o título "<script>alert(1)</script>" é exibido como texto escapado
+
+  @US-002.CA-02
+  Scenario: Estado visível
+    Given que existe a tarefa pendente "Pagar conta"
+    And que existe a tarefa concluída "Regar plantas"
+    When eu acesso a página principal
+    Then a tarefa "Pagar conta" é exibida como pendente
+    And a tarefa "Regar plantas" é exibida como concluída

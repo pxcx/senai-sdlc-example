@@ -33,3 +33,7 @@ def criar_tarefa(titulo_bruto: str | None) -> int:
 
 def listar_tarefas():
     return repository.listar_tarefas()
+
+
+def alternar_tarefa(tarefa_id: int) -> bool:
+    return repository.alternar_tarefa(tarefa_id)

@@ -44,3 +44,10 @@ def criar_tarefa(titulo: str) -> int:
 
 def listar_tarefas() -> list[sqlite3.Row]:
     return get_db().execute("SELECT id, titulo, concluida FROM tarefas ORDER BY id ASC").fetchall()
+
+
+def alternar_tarefa(tarefa_id: int) -> bool:
+    db = get_db()
+    cursor = db.execute("UPDATE tarefas SET concluida = 1 - concluida WHERE id = ?", (tarefa_id,))
+    db.commit()
+    return cursor.rowcount == 1

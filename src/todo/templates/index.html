@@ -12,7 +12,13 @@
 {% if tarefas %}
 <ul class="tarefas">
   {% for tarefa in tarefas %}
-  <li class="tarefa {{ 'concluida' if tarefa.concluida else 'pendente' }}" id="tarefa-{{ tarefa.id }}"><span class="titulo">{{ tarefa.titulo }}</span></li>
+  <li class="tarefa {{ 'concluida' if tarefa.concluida else 'pendente' }}" id="tarefa-{{ tarefa.id }}"><span class="titulo">{{ tarefa.titulo }}</span>
+    <form class="form-alternar" method="post" action="{{ url_for('web.alternar', tarefa_id=tarefa.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="filtro" value="{{ filtro }}">
+      <button type="submit" class="alternar">{{ 'Reabrir' if tarefa.concluida else 'Concluir' }}</button>
+    </form>
+  </li>
   {% endfor %}
 </ul>
 {% else %}

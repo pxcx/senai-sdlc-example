@@ -1,6 +1,6 @@
 """Rotas web."""
 
-from flask import Blueprint, redirect, render_template, request, url_for
+from flask import Blueprint, abort, redirect, render_template, request, url_for
 
 from todo import service
 
@@ -41,3 +41,15 @@ def criar():
     except service.ErroValidacao as e:
         return _renderizar_inicio(filtro, erro=e.mensagem, titulo_digitado=titulo, status=400)
     return redirecionar_para_inicio(filtro)
+
+
+@bp.post("/tarefas/<int:tarefa_id>/alternar")
+def alternar(tarefa_id):
+    if not service.alternar_tarefa(tarefa_id):
+        abort(404)
+    return redirecionar_para_inicio(request.form.get("filtro"))
+
+
+@bp.app_errorhandler(404)
+def nao_encontrada(_erro):
+    return render_template("404.html"), 404
