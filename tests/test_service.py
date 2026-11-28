@@ -98,3 +98,14 @@ def test_editar_titulo_vazio_nao_altera(app):
 def test_editar_titulo_inexistente(app):
     with app.app_context():
         assert service.editar_titulo(999, "x") is False
+
+
+def test_limpar_concluidas_em_lote(app):
+    with app.app_context():
+        service.criar_tarefa("fica")
+        for titulo in ("sai 1", "sai 2"):
+            service.alternar_tarefa(service.criar_tarefa(titulo))
+        assert service.contar_concluidas() == 2
+        assert service.limpar_concluidas() == 2
+        assert service.contar_concluidas() == 0
+        assert [t["titulo"] for t in service.listar_tarefas()] == ["fica"]

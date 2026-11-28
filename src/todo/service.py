@@ -58,3 +58,11 @@ def editar_titulo(tarefa_id: int, titulo_bruto: str | None) -> bool:
 
 def excluir_tarefa(tarefa_id: int) -> bool:
     return repository.excluir_tarefa(tarefa_id)
+
+
+def contar_concluidas() -> int:
+    return repository.contar_concluidas()
+
+
+def limpar_concluidas() -> int:
+    return repository.limpar_concluidas()

@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0008] Limpar concluídas — 2026-11-28
+
+- **Plano:** [docs/plans/done/0008-limpar-concluidas.md](plans/done/0008-limpar-concluidas.md)
+- **Cobre:** US-008.CA-01, US-008.CA-02
+- **Resumo:** Botão "Limpar concluídas" remove em lote, sem confirmação, todas as tarefas concluídas (POST com CSRF, redirect 303 preservando o filtro). O botão só aparece quando há ao menos uma concluída no banco, independente do filtro.
+
 ## [0007] Excluir tarefa — 2026-11-28
 
 - **Plano:** [docs/plans/done/0007-excluir-tarefa.md](plans/done/0007-excluir-tarefa.md)

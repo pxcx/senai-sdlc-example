@@ -86,3 +86,14 @@ def excluir_tarefa(tarefa_id: int) -> bool:
     cursor = db.execute("DELETE FROM tarefas WHERE id = ?", (tarefa_id,))
     db.commit()
     return cursor.rowcount == 1
+
+
+def contar_concluidas() -> int:
+    return get_db().execute("SELECT COUNT(*) FROM tarefas WHERE concluida = 1").fetchone()[0]
+
+
+def limpar_concluidas() -> int:
+    db = get_db()
+    cursor = db.execute("DELETE FROM tarefas WHERE concluida = 1")
+    db.commit()
+    return cursor.rowcount

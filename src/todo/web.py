@@ -22,6 +22,7 @@ def _renderizar_inicio(filtro, *, erro=None, titulo_digitado="", status=200):
             opcoes_filtro=service.OPCOES_FILTRO,
             filtro=filtro,
             pendentes=service.contar_pendentes(),
+            concluidas=service.contar_concluidas(),
             erro=erro,
             titulo_digitado=titulo_digitado,
         ),
@@ -86,6 +87,12 @@ def salvar_edicao(tarefa_id):
 def excluir(tarefa_id):
     if not service.excluir_tarefa(tarefa_id):
         abort(404)
+    return redirecionar_para_inicio(request.form.get("filtro"))
+
+
+@bp.post("/tarefas/limpar-concluidas")
+def limpar_concluidas():
+    service.limpar_concluidas()
     return redirecionar_para_inicio(request.form.get("filtro"))
 
 

@@ -246,3 +246,23 @@ def alterar_titulo_n(context, titulo, n):
 def banco_sem_tarefa(context, titulo):
     resultado = consultar_banco(context, "SELECT COUNT(*) FROM tarefas WHERE titulo = ?", (titulo,))
     assert resultado == [(0,)], resultado
+
+
+@when("eu limpo as tarefas concluídas")
+def limpar_concluidas(context):
+    registrar_resposta(context, context.cliente.get(context.url_atual))
+    formulario = context.pagina.select_one("form#form-limpar-concluidas")
+    assert formulario is not None, "formulário de limpar concluídas não encontrado"
+    submeter_formulario(context, formulario)
+
+
+@then('o botão "Limpar concluídas" está visível')
+def botao_limpar_visivel(context):
+    botao = context.pagina.select_one("form#form-limpar-concluidas button")
+    assert botao is not None, "botão de limpar concluídas não encontrado"
+    assert botao.get_text(strip=True) == "Limpar concluídas", botao.get_text(strip=True)
+
+
+@then('o botão "Limpar concluídas" não está visível')
+def botao_limpar_oculto(context):
+    assert context.pagina.select_one("form#form-limpar-concluidas") is None
