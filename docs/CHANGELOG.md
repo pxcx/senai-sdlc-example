@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0001] Bootstrap do projeto (stack, BDD, testes e lint) — 2026-11-28
+
+- **Plano:** [docs/plans/done/0001-bootstrap.md](plans/done/0001-bootstrap.md)
+- **Cobre:** — (bootstrap técnico, cenário `@smoke`)
+- **Resumo:** Monta a stack Python 3.12 + uv, Flask (application factory, CSRF global), SQLite com schema inicial, behave, pytest e ruff. GET / responde 200; todos os comandos de `## Comandos` funcionam.
+
 ## [Docs] Design inicial do Todo List Web — 2026-11-28
 
 - **Tipo:** design
