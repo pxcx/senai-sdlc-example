@@ -36,4 +36,11 @@
 {% else %}
 <p class="vazia">Nenhuma tarefa por aqui.</p>
 {% endif %}
+{% if concluidas > 0 %}
+<form id="form-limpar-concluidas" method="post" action="{{ url_for('web.limpar_concluidas') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="filtro" value="{{ filtro }}">
+  <button type="submit">Limpar concluídas</button>
+</form>
+{% endif %}
 {% endblock %}
