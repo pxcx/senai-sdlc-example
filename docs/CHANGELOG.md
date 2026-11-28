@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0007] Excluir tarefa — 2026-11-28
+
+- **Plano:** [docs/plans/done/0007-excluir-tarefa.md](plans/done/0007-excluir-tarefa.md)
+- **Cobre:** US-005.CA-01, US-005.CA-02
+- **Resumo:** Cada tarefa ganha o botão "Excluir" (POST com CSRF, sem confirmação e sem JS), que remove a tarefa e redireciona mantendo o filtro. Um id inexistente retorna 404 com "Tarefa não encontrada.". Também foram adicionados os testes de performance de RNF-007 e RNF-008.
+
 ## [0006] Editar título da tarefa — 2026-11-28
 
 - **Plano:** [docs/plans/done/0006-editar-titulo-da-tarefa.md](plans/done/0006-editar-titulo-da-tarefa.md)
