@@ -1,5 +1,17 @@
 {
   "enabledPlugins": {
     "senai-sdlc@senai-sdlc-local": true
+  },
+  "permissions": {
+    "allow": [
+      "Bash(uv sync:*)",
+      "Bash(uv run pytest:*)",
+      "Bash(uv run behave:*)",
+      "Bash(uv run ruff:*)",
+      "Bash(uv run flask:*)",
+      "Bash(git:*)",
+      "Bash(gh pr:*)",
+      "Bash(python3 *trace.py*)"
+    ]
   }
 }
