@@ -24,6 +24,7 @@
       <input type="hidden" name="filtro" value="{{ filtro }}">
       <button type="submit" class="alternar">{{ 'Reabrir' if tarefa.concluida else 'Concluir' }}</button>
     </form>
+    <a class="editar" href="{{ url_for('web.editar', tarefa_id=tarefa.id, filtro=filtro) }}">Editar</a>
   </li>
   {% endfor %}
 </ul>

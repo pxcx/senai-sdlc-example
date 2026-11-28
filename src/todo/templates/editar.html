@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block titulo %}Editar tarefa{% endblock %}
+{% block conteudo %}
+<h1>Editar tarefa</h1>
+<form id="form-editar" method="post" action="{{ url_for('web.salvar_edicao', tarefa_id=tarefa.id) }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="filtro" value="{{ filtro }}">
+  <label for="titulo">Título</label>
+  <input type="text" id="titulo" name="titulo" value="{{ titulo_digitado }}">
+  <button type="submit">Salvar</button>
+</form>
+{% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+<p><a href="{{ url_for('web.index', filtro=filtro) }}">Cancelar</a></p>
+{% endblock %}

@@ -46,3 +46,11 @@ def alternar_tarefa(tarefa_id: int) -> bool:
 
 def contar_pendentes() -> int:
     return repository.contar_pendentes()
+
+
+def obter_tarefa(tarefa_id: int):
+    return repository.obter_tarefa(tarefa_id)
+
+
+def editar_titulo(tarefa_id: int, titulo_bruto: str | None) -> bool:
+    return repository.atualizar_titulo(tarefa_id, validar_titulo(titulo_bruto))

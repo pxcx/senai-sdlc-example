@@ -75,3 +75,26 @@ def test_contar_pendentes(app):
         concluida = service.criar_tarefa("c")
         service.alternar_tarefa(concluida)
         assert service.contar_pendentes() == 2
+
+
+def test_editar_titulo_aplica_trim_e_mantem_concluida(app):
+    with app.app_context():
+        tarefa_id = service.criar_tarefa("a")
+        service.alternar_tarefa(tarefa_id)
+        assert service.editar_titulo(tarefa_id, "  nova  ") is True
+        tarefa = service.obter_tarefa(tarefa_id)
+        assert tarefa["titulo"] == "nova"
+        assert tarefa["concluida"] == 1
+
+
+def test_editar_titulo_vazio_nao_altera(app):
+    with app.app_context():
+        tarefa_id = service.criar_tarefa("a")
+        with pytest.raises(service.ErroValidacao):
+            service.editar_titulo(tarefa_id, "   ")
+        assert service.obter_tarefa(tarefa_id)["titulo"] == "a"
+
+
+def test_editar_titulo_inexistente(app):
+    with app.app_context():
+        assert service.editar_titulo(999, "x") is False

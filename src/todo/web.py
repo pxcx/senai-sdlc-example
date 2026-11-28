@@ -52,6 +52,36 @@ def alternar(tarefa_id):
     return redirecionar_para_inicio(request.form.get("filtro"))
 
 
+@bp.get("/tarefas/<int:tarefa_id>/editar")
+def editar(tarefa_id):
+    tarefa = service.obter_tarefa(tarefa_id)
+    if tarefa is None:
+        abort(404)
+    filtro = service.normalizar_filtro(request.args.get("filtro"))
+    return render_template(
+        "editar.html", tarefa=tarefa, filtro=filtro, titulo_digitado=tarefa["titulo"], erro=None
+    )
+
+
+@bp.post("/tarefas/<int:tarefa_id>/editar")
+def salvar_edicao(tarefa_id):
+    tarefa = service.obter_tarefa(tarefa_id)
+    if tarefa is None:
+        abort(404)
+    titulo = request.form.get("titulo", "")
+    filtro = service.normalizar_filtro(request.form.get("filtro"))
+    try:
+        service.editar_titulo(tarefa_id, titulo)
+    except service.ErroValidacao as e:
+        return (
+            render_template(
+                "editar.html", tarefa=tarefa, filtro=filtro, titulo_digitado=titulo, erro=e.mensagem
+            ),
+            400,
+        )
+    return redirecionar_para_inicio(filtro)
+
+
 @bp.app_errorhandler(404)
 def nao_encontrada(_erro):
     return render_template("404.html"), 404
