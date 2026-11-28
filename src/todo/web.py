@@ -21,6 +21,7 @@ def _renderizar_inicio(filtro, *, erro=None, titulo_digitado="", status=200):
             tarefas=service.listar_tarefas(filtro),
             opcoes_filtro=service.OPCOES_FILTRO,
             filtro=filtro,
+            pendentes=service.contar_pendentes(),
             erro=erro,
             titulo_digitado=titulo_digitado,
         ),

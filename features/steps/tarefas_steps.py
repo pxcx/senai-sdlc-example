@@ -201,3 +201,11 @@ def filtro_ativo(context, rotulo):
 def links_de_filtro(context, a, b, c):
     textos = [x.get_text(strip=True) for x in context.pagina.select("nav.filtros a.filtro")]
     assert textos == [a, b, c], textos
+
+
+@then('o contador exibe "{texto}"')
+def contador_exibe(context, texto):
+    contador = context.pagina.select_one("p.contador")
+    assert contador is not None, "elemento p.contador não encontrado"
+    atual = " ".join(contador.get_text().split())
+    assert atual == texto, atual

@@ -42,3 +42,7 @@ def listar_tarefas(filtro=None):
 
 def alternar_tarefa(tarefa_id: int) -> bool:
     return repository.alternar_tarefa(tarefa_id)
+
+
+def contar_pendentes() -> int:
+    return repository.contar_pendentes()
