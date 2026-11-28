@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0005] Contador de pendentes — 2026-11-28
+
+- **Plano:** [docs/plans/done/0005-contador-de-pendentes.md](plans/done/0005-contador-de-pendentes.md)
+- **Cobre:** US-007.CA-01, US-007.CA-02
+- **Resumo:** A página principal exibe o número de tarefas pendentes com concordância ("1 tarefa pendente" / "N tarefas pendentes"). A contagem considera todas as tarefas, independentemente do filtro ativo.
+
 ## [0004] Filtrar tarefas — 2026-11-28
 
 - **Plano:** [docs/plans/done/0004-filtrar-tarefas.md](plans/done/0004-filtrar-tarefas.md)

@@ -6,6 +6,7 @@
   <a class="filtro{% if filtro == valor %} ativo{% endif %}" href="{{ url_for('web.index', filtro=valor) }}">{{ rotulo }}</a>
   {% endfor %}
 </nav>
+<p class="contador">{{ pendentes }} {{ 'tarefa pendente' if pendentes == 1 else 'tarefas pendentes' }}</p>
 <form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="filtro" value="{{ filtro }}">

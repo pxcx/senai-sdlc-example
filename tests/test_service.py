@@ -65,3 +65,13 @@ def test_listar_tarefas_filtradas(app):
         assert ids("pendentes") == [pendente]
         assert ids("concluidas") == [concluida]
         assert ids("xyz") == [pendente, concluida]
+
+
+def test_contar_pendentes(app):
+    with app.app_context():
+        assert service.contar_pendentes() == 0
+        service.criar_tarefa("a")
+        service.criar_tarefa("b")
+        concluida = service.criar_tarefa("c")
+        service.alternar_tarefa(concluida)
+        assert service.contar_pendentes() == 2

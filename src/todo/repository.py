@@ -60,3 +60,7 @@ def alternar_tarefa(tarefa_id: int) -> bool:
     cursor = db.execute("UPDATE tarefas SET concluida = 1 - concluida WHERE id = ?", (tarefa_id,))
     db.commit()
     return cursor.rowcount == 1
+
+
+def contar_pendentes() -> int:
+    return get_db().execute("SELECT COUNT(*) FROM tarefas WHERE concluida = 0").fetchone()[0]
