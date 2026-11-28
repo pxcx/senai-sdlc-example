@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0004] Filtrar tarefas — 2026-11-28
+
+- **Plano:** [docs/plans/done/0004-filtrar-tarefas.md](plans/done/0004-filtrar-tarefas.md)
+- **Cobre:** US-006.CA-01, US-006.CA-02, US-006.CA-03, US-006.CA-04, US-006.CA-05
+- **Resumo:** A lista principal passa a ser filtrada pelo parâmetro `filtro` (`todas`, `pendentes`, `concluidas`); valores inválidos valem como `todas`. A página exibe sempre os três links de filtro, com o ativo destacado.
+
 ## [0003] Concluir e reabrir tarefa — 2026-11-28
 
 - **Plano:** [docs/plans/done/0003-concluir-e-reabrir-tarefa.md](plans/done/0003-concluir-e-reabrir-tarefa.md)
