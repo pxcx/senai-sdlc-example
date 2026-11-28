@@ -1,1 +1,35 @@
 """Regras de negócio e validação das tarefas."""
+
+from todo import repository
+
+TAMANHO_MAXIMO_TITULO = 200
+MSG_TITULO_OBRIGATORIO = "O título é obrigatório."
+MSG_TITULO_LONGO = "O título deve ter no máximo 200 caracteres."
+FILTROS = ("todas", "pendentes", "concluidas")
+
+
+class ErroValidacao(ValueError):
+    def __init__(self, mensagem: str) -> None:
+        super().__init__(mensagem)
+        self.mensagem = mensagem
+
+
+def validar_titulo(bruto: str | None) -> str:
+    titulo = (bruto or "").strip()
+    if not titulo:
+        raise ErroValidacao(MSG_TITULO_OBRIGATORIO)
+    if len(titulo) > TAMANHO_MAXIMO_TITULO:
+        raise ErroValidacao(MSG_TITULO_LONGO)
+    return titulo
+
+
+def normalizar_filtro(valor) -> str:
+    return valor if valor in FILTROS else "todas"
+
+
+def criar_tarefa(titulo_bruto: str | None) -> int:
+    return repository.criar_tarefa(validar_titulo(titulo_bruto))
+
+
+def listar_tarefas():
+    return repository.listar_tarefas()

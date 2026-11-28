@@ -1,4 +1,21 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <h1>Tarefas</h1>
+<form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+  <input type="hidden" name="filtro" value="{{ filtro }}">
+  <label for="titulo">Nova tarefa</label>
+  <input type="text" id="titulo" name="titulo" value="{{ titulo_digitado }}">
+  <button type="submit">Adicionar</button>
+</form>
+{% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
+{% if tarefas %}
+<ul class="tarefas">
+  {% for tarefa in tarefas %}
+  <li class="tarefa {{ 'concluida' if tarefa.concluida else 'pendente' }}" id="tarefa-{{ tarefa.id }}"><span class="titulo">{{ tarefa.titulo }}</span></li>
+  {% endfor %}
+</ul>
+{% else %}
+<p class="vazia">Nenhuma tarefa por aqui.</p>
+{% endif %}
 {% endblock %}

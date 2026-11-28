@@ -33,3 +33,14 @@ def close_db(_exc: BaseException | None = None) -> None:
 def init_app(app: Flask) -> None:
     app.teardown_appcontext(close_db)
     init_db(app.config["TODO_DB_PATH"])
+
+
+def criar_tarefa(titulo: str) -> int:
+    db = get_db()
+    cursor = db.execute("INSERT INTO tarefas (titulo) VALUES (?)", (titulo,))
+    db.commit()
+    return cursor.lastrowid
+
+
+def listar_tarefas() -> list[sqlite3.Row]:
+    return get_db().execute("SELECT id, titulo, concluida FROM tarefas ORDER BY id ASC").fetchall()

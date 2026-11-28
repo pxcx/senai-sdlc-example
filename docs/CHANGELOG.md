@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0002] Criar e listar tarefas — 2026-11-28
+
+- **Plano:** [docs/plans/done/0002-criar-e-listar-tarefas.md](plans/done/0002-criar-e-listar-tarefas.md)
+- **Cobre:** US-001.CA-01, US-001.CA-02, US-001.CA-03, US-001.CA-04, US-001.CA-05, US-002.CA-01, US-002.CA-03, US-002.CA-04
+- **Resumo:** Formulário de nova tarefa com trim e validação de título (erro 400 preservando o texto digitado), POST com redirect 303 que preserva o filtro (RF-010). Listagem em ordem de criação, mensagem de lista vazia e escape de HTML. Testes de CSRF (RNF-003) e SQL injection (RNF-001).
+
 ## [0001] Bootstrap do projeto (stack, BDD, testes e lint) — 2026-11-28
 
 - **Plano:** [docs/plans/done/0001-bootstrap.md](plans/done/0001-bootstrap.md)

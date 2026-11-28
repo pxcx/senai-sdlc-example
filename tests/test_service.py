@@ -1,0 +1,34 @@
+import pytest
+
+from todo import service
+
+
+def test_validar_titulo_remove_espacos():
+    assert service.validar_titulo("  a  ") == "a"
+
+
+@pytest.mark.parametrize("bruto", ["", "   ", None])
+def test_validar_titulo_obrigatorio(bruto):
+    with pytest.raises(service.ErroValidacao) as exc:
+        service.validar_titulo(bruto)
+    assert exc.value.mensagem == "O título é obrigatório."
+
+
+def test_validar_titulo_200_passa():
+    assert service.validar_titulo("a" * 200) == "a" * 200
+
+
+def test_validar_titulo_201_falha():
+    with pytest.raises(service.ErroValidacao) as exc:
+        service.validar_titulo("a" * 201)
+    assert exc.value.mensagem == "O título deve ter no máximo 200 caracteres."
+
+
+@pytest.mark.parametrize("valor", ["todas", "pendentes", "concluidas"])
+def test_normalizar_filtro_valido(valor):
+    assert service.normalizar_filtro(valor) == valor
+
+
+@pytest.mark.parametrize("valor", [None, "", "xyz"])
+def test_normalizar_filtro_invalido(valor):
+    assert service.normalizar_filtro(valor) == "todas"
