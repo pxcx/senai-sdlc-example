@@ -240,3 +240,9 @@ def alterar_titulo(context, titulo, novo):
 @when('eu altero o título da tarefa "{titulo}" para um título de {n:d} caracteres')
 def alterar_titulo_n(context, titulo, n):
     salvar_edicao(context, titulo, "a" * n)
+
+
+@then('o banco não contém tarefa com título "{titulo}"')
+def banco_sem_tarefa(context, titulo):
+    resultado = consultar_banco(context, "SELECT COUNT(*) FROM tarefas WHERE titulo = ?", (titulo,))
+    assert resultado == [(0,)], resultado

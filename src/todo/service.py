@@ -54,3 +54,7 @@ def obter_tarefa(tarefa_id: int):
 
 def editar_titulo(tarefa_id: int, titulo_bruto: str | None) -> bool:
     return repository.atualizar_titulo(tarefa_id, validar_titulo(titulo_bruto))
+
+
+def excluir_tarefa(tarefa_id: int) -> bool:
+    return repository.excluir_tarefa(tarefa_id)

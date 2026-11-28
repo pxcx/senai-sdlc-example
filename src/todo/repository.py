@@ -79,3 +79,10 @@ def atualizar_titulo(tarefa_id: int, titulo: str) -> bool:
     cursor = db.execute("UPDATE tarefas SET titulo = ? WHERE id = ?", (titulo, tarefa_id))
     db.commit()
     return cursor.rowcount == 1
+
+
+def excluir_tarefa(tarefa_id: int) -> bool:
+    db = get_db()
+    cursor = db.execute("DELETE FROM tarefas WHERE id = ?", (tarefa_id,))
+    db.commit()
+    return cursor.rowcount == 1

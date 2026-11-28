@@ -25,6 +25,11 @@
       <button type="submit" class="alternar">{{ 'Reabrir' if tarefa.concluida else 'Concluir' }}</button>
     </form>
     <a class="editar" href="{{ url_for('web.editar', tarefa_id=tarefa.id, filtro=filtro) }}">Editar</a>
+    <form class="form-excluir" method="post" action="{{ url_for('web.excluir', tarefa_id=tarefa.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <input type="hidden" name="filtro" value="{{ filtro }}">
+      <button type="submit" class="excluir">Excluir</button>
+    </form>
   </li>
   {% endfor %}
 </ul>
