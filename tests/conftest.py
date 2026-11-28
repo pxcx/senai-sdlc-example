@@ -11,3 +11,13 @@ def app(tmp_path):
 @pytest.fixture
 def client(app):
     return app.test_client()
+
+
+@pytest.fixture
+def csrf_token(client):
+    from bs4 import BeautifulSoup
+
+    pagina = BeautifulSoup(client.get("/").get_data(as_text=True), "html.parser")
+    campo = pagina.select_one('input[name="csrf_token"]')
+    assert campo is not None, "campo csrf_token não encontrado"
+    return campo["value"]

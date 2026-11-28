@@ -1,5 +1,7 @@
 """Funções de apoio aos steps (não define steps)."""
 
+import sqlite3
+from contextlib import closing
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
@@ -34,3 +36,8 @@ def submeter_formulario(context, formulario, **campos):
     dados = {i["name"]: i.get("value", "") for i in formulario.select("input[name]")}
     dados.update(campos)
     registrar_resposta(context, context.cliente.post(formulario["action"], data=dados))
+
+
+def consultar_banco(context, sql, params=()):
+    with closing(sqlite3.connect(context.db_path)) as conexao:
+        return conexao.execute(sql, params).fetchall()
