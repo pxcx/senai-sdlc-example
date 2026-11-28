@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block titulo %}Tarefa não encontrada{% endblock %}
+{% block conteudo %}
+<h1>Tarefa não encontrada.</h1>
+<a href="{{ url_for('web.index') }}">Voltar para a lista</a>
+{% endblock %}

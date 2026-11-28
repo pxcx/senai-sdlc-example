@@ -1,5 +1,5 @@
-from apoio import registrar_resposta
-from behave import step, then
+from apoio import extrair_csrf_token, registrar_resposta, sopa
+from behave import step, then, when
 
 
 @step("eu acesso a página principal")
@@ -13,3 +13,20 @@ def verificar_status(context, status):
     assert context.resposta_acao.status_code == status, (
         f"esperado {status}, obtido {context.resposta_acao.status_code}"
     )
+
+
+@step('eu acesso a página principal com o filtro "{filtro}"')
+def acessar_com_filtro(context, filtro):
+    context.url_atual = f"/?filtro={filtro}"
+    registrar_resposta(context, context.cliente.get(context.url_atual))
+
+
+@step('eu acesso "{caminho}"')
+def acessar_caminho(context, caminho):
+    registrar_resposta(context, context.cliente.get(caminho))
+
+
+@when('eu envio um POST para "{caminho}"')
+def enviar_post(context, caminho):
+    token = extrair_csrf_token(sopa(context.cliente.get("/")))
+    registrar_resposta(context, context.cliente.post(caminho, data={"csrf_token": token}))

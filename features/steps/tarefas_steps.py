@@ -25,6 +25,20 @@ def encontrar_tarefa(pagina, titulo):
     raise AssertionError(f"tarefa {titulo!r} não encontrada na lista")
 
 
+def _verificar_botao(item, texto):
+    botao = item.select_one("button.alternar")
+    assert botao is not None, "button.alternar não encontrado"
+    assert botao.get_text(strip=True) == texto, botao.get_text(strip=True)
+
+
+def acionar_na_tarefa(context, botao, titulo, url="/"):
+    registrar_resposta(context, context.cliente.get(url))
+    item = encontrar_tarefa(context.pagina, titulo)
+    alvo = next((b for b in item.select("button") if b.get_text(strip=True) == botao), None)
+    assert alvo is not None, f"botão {botao!r} não encontrado na tarefa {titulo!r}"
+    submeter_formulario(context, alvo.find_parent("form"))
+
+
 @given("que não existem tarefas")
 def sem_tarefas(context):
     assert consultar_banco(context, "SELECT COUNT(*) FROM tarefas")[0][0] == 0
@@ -34,6 +48,26 @@ def sem_tarefas(context):
 def existe_tarefa_pendente(context, titulo):
     criar_pela_interface(context, titulo)
     assert context.resposta_acao.status_code == 303, context.resposta_acao.status_code
+
+
+@given('que existe a tarefa concluída "{titulo}"')
+def existe_tarefa_concluida(context, titulo):
+    criar_pela_interface(context, titulo)
+    assert context.resposta_acao.status_code == 303, context.resposta_acao.status_code
+    acionar_na_tarefa(context, "Concluir", titulo)
+    assert context.resposta_acao.status_code == 303, context.resposta_acao.status_code
+
+
+@when('eu aciono "{botao}" na tarefa "{titulo}"')
+def acionar_botao(context, botao, titulo):
+    acionar_na_tarefa(context, botao, titulo, context.url_atual)
+
+
+@then('a tarefa "{titulo}" é exibida como concluída')
+def tarefa_concluida(context, titulo):
+    item = encontrar_tarefa(context.pagina, titulo)
+    assert "concluida" in item.get("class", []), item.get("class")
+    _verificar_botao(item, "Reabrir")
 
 
 @when('eu crio a tarefa "{titulo}"')
@@ -92,8 +126,10 @@ def lista_exibe_ordem(context):
 
 @then('a tarefa "{titulo}" é exibida como pendente')
 def tarefa_pendente(context, titulo):
-    classes = encontrar_tarefa(context.pagina, titulo).get("class", [])
+    item = encontrar_tarefa(context.pagina, titulo)
+    classes = item.get("class", [])
     assert "pendente" in classes and "concluida" not in classes, classes
+    _verificar_botao(item, "Concluir")
 
 
 @then('o título salvo no banco é "{titulo}"')
