@@ -82,6 +82,13 @@ def salvar_edicao(tarefa_id):
     return redirecionar_para_inicio(filtro)
 
 
+@bp.post("/tarefas/<int:tarefa_id>/excluir")
+def excluir(tarefa_id):
+    if not service.excluir_tarefa(tarefa_id):
+        abort(404)
+    return redirecionar_para_inicio(request.form.get("filtro"))
+
+
 @bp.app_errorhandler(404)
 def nao_encontrada(_erro):
     return render_template("404.html"), 404
