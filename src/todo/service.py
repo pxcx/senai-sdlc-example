@@ -6,6 +6,11 @@ TAMANHO_MAXIMO_TITULO = 200
 MSG_TITULO_OBRIGATORIO = "O título é obrigatório."
 MSG_TITULO_LONGO = "O título deve ter no máximo 200 caracteres."
 FILTROS = ("todas", "pendentes", "concluidas")
+OPCOES_FILTRO = (
+    ("todas", "Todas"),
+    ("pendentes", "Pendentes"),
+    ("concluidas", "Concluídas"),
+)
 
 
 class ErroValidacao(ValueError):
@@ -31,8 +36,8 @@ def criar_tarefa(titulo_bruto: str | None) -> int:
     return repository.criar_tarefa(validar_titulo(titulo_bruto))
 
 
-def listar_tarefas():
-    return repository.listar_tarefas()
+def listar_tarefas(filtro=None):
+    return repository.listar_tarefas(normalizar_filtro(filtro))
 
 
 def alternar_tarefa(tarefa_id: int) -> bool:

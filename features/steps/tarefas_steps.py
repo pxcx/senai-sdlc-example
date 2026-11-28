@@ -182,3 +182,22 @@ def titulo_escapado(context, titulo):
     bruto = context.resposta.get_data(as_text=True)
     assert "&lt;script&gt;" in bruto
     assert titulo not in bruto
+
+
+@then('a lista não exibe a tarefa "{titulo}"')
+def lista_nao_exibe_tarefa(context, titulo):
+    for span in context.pagina.select("li.tarefa span.titulo"):
+        assert span.get_text() != titulo, f"tarefa {titulo!r} não deveria estar na lista"
+
+
+@then('o filtro ativo é "{rotulo}"')
+def filtro_ativo(context, rotulo):
+    ativos = context.pagina.select("nav.filtros a.filtro.ativo")
+    assert len(ativos) == 1, f"esperado 1 filtro ativo, obtido {len(ativos)}"
+    assert ativos[0].get_text(strip=True) == rotulo, ativos[0].get_text(strip=True)
+
+
+@then('são exibidos os links de filtro "{a}", "{b}" e "{c}"')
+def links_de_filtro(context, a, b, c):
+    textos = [x.get_text(strip=True) for x in context.pagina.select("nav.filtros a.filtro")]
+    assert textos == [a, b, c], textos
