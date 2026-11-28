@@ -209,3 +209,34 @@ def contador_exibe(context, texto):
     assert contador is not None, "elemento p.contador não encontrado"
     atual = " ".join(contador.get_text().split())
     assert atual == texto, atual
+
+
+def abrir_edicao(context, titulo):
+    registrar_resposta(context, context.cliente.get(context.url_atual))
+    item = encontrar_tarefa(context.pagina, titulo)
+    link = item.select_one("a.editar")
+    assert link is not None, f"link a.editar não encontrado na tarefa {titulo!r}"
+    registrar_resposta(context, context.cliente.get(link["href"]))
+
+
+def salvar_edicao(context, titulo, novo):
+    abrir_edicao(context, titulo)
+    context.titulo_digitado = novo
+    formulario = context.pagina.select_one("form#form-editar")
+    assert formulario is not None, "formulário de edição não encontrado"
+    submeter_formulario(context, formulario, titulo=novo)
+
+
+@when('eu abro a edição da tarefa "{titulo}"')
+def abrir_edicao_step(context, titulo):
+    abrir_edicao(context, titulo)
+
+
+@when('eu altero o título da tarefa "{titulo}" para "{novo}"')
+def alterar_titulo(context, titulo, novo):
+    salvar_edicao(context, titulo, novo)
+
+
+@when('eu altero o título da tarefa "{titulo}" para um título de {n:d} caracteres')
+def alterar_titulo_n(context, titulo, n):
+    salvar_edicao(context, titulo, "a" * n)

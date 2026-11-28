@@ -64,3 +64,18 @@ def alternar_tarefa(tarefa_id: int) -> bool:
 
 def contar_pendentes() -> int:
     return get_db().execute("SELECT COUNT(*) FROM tarefas WHERE concluida = 0").fetchone()[0]
+
+
+def obter_tarefa(tarefa_id: int) -> sqlite3.Row | None:
+    return (
+        get_db()
+        .execute("SELECT id, titulo, concluida FROM tarefas WHERE id = ?", (tarefa_id,))
+        .fetchone()
+    )
+
+
+def atualizar_titulo(tarefa_id: int, titulo: str) -> bool:
+    db = get_db()
+    cursor = db.execute("UPDATE tarefas SET titulo = ? WHERE id = ?", (titulo, tarefa_id))
+    db.commit()
+    return cursor.rowcount == 1

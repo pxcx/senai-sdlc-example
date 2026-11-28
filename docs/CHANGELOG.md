@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0006] Editar título da tarefa — 2026-11-28
+
+- **Plano:** [docs/plans/done/0006-editar-titulo-da-tarefa.md](plans/done/0006-editar-titulo-da-tarefa.md)
+- **Cobre:** US-004.CA-01, US-004.CA-02, US-004.CA-03, US-004.CA-04
+- **Resumo:** Nova página de edição em `/tarefas/<id>/editar`, aberta pelo link "Editar" de cada tarefa e já preenchida com o título atual. O salvamento valida o título com as mesmas regras da criação e mantém a posição, o estado e o filtro da tarefa. Ids inexistentes ou não numéricos respondem 404.
+
 ## [0005] Contador de pendentes — 2026-11-28
 
 - **Plano:** [docs/plans/done/0005-contador-de-pendentes.md](plans/done/0005-contador-de-pendentes.md)
