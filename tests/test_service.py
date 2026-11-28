@@ -50,3 +50,18 @@ def test_alternar_tarefa(app):
 def test_alternar_tarefa_inexistente(app):
     with app.app_context():
         assert service.alternar_tarefa(999) is False
+
+
+def test_listar_tarefas_filtradas(app):
+    with app.app_context():
+        pendente = service.criar_tarefa("pendente")
+        concluida = service.criar_tarefa("concluida")
+        service.alternar_tarefa(concluida)
+
+        def ids(filtro):
+            return [t["id"] for t in service.listar_tarefas(filtro)]
+
+        assert ids("todas") == [pendente, concluida]
+        assert ids("pendentes") == [pendente]
+        assert ids("concluidas") == [concluida]
+        assert ids("xyz") == [pendente, concluida]

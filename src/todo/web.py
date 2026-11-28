@@ -18,7 +18,8 @@ def _renderizar_inicio(filtro, *, erro=None, titulo_digitado="", status=200):
     return (
         render_template(
             "index.html",
-            tarefas=service.listar_tarefas(),
+            tarefas=service.listar_tarefas(filtro),
+            opcoes_filtro=service.OPCOES_FILTRO,
             filtro=filtro,
             erro=erro,
             titulo_digitado=titulo_digitado,

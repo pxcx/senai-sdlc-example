@@ -1,6 +1,11 @@
 {% extends "base.html" %}
 {% block conteudo %}
 <h1>Tarefas</h1>
+<nav class="filtros">
+  {% for valor, rotulo in opcoes_filtro %}
+  <a class="filtro{% if filtro == valor %} ativo{% endif %}" href="{{ url_for('web.index', filtro=valor) }}">{{ rotulo }}</a>
+  {% endfor %}
+</nav>
 <form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="filtro" value="{{ filtro }}">
