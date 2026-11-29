@@ -61,3 +61,37 @@ Feature: Editar título da tarefa
     When eu acesso "/tarefas/abc/editar"
     Then a resposta tem status 404
     And a página exibe a mensagem "Tarefa não encontrada."
+
+  @US-004.CA-02
+  Scenario: Título com 1 caractere na edição
+    Given que existe a tarefa pendente "Original"
+    When eu altero o título da tarefa "Original" para "X"
+    Then sou redirecionado para "/?filtro=todas"
+    And a lista exibe a tarefa "X"
+    And o título salvo no banco é "X"
+
+  @US-004.CA-02
+  Scenario: Título com exatamente 200 caracteres na edição
+    Given que existe a tarefa pendente "Original"
+    When eu altero o título da tarefa "Original" para um título de 200 caracteres
+    Then sou redirecionado para "/?filtro=todas"
+    And a lista exibe 1 tarefa
+    And o título salvo no banco tem 200 caracteres
+
+  @US-004.CA-03
+  Scenario: Título totalmente vazio na edição
+    Given que existe a tarefa pendente "Original"
+    When eu altero o título da tarefa "Original" para um título vazio
+    Then a resposta tem status 400
+    And a página exibe o erro "O título é obrigatório."
+    And o campo de título mantém o texto digitado
+    When eu acesso a página principal
+    Then a lista exibe a tarefa "Original"
+
+  @US-004.CA-05
+  Scenario: Filtro preservado
+    Given que existe a tarefa pendente "Ler"
+    And eu acesso a página principal com o filtro "pendentes"
+    When eu altero o título da tarefa "Ler" para "Ler livro"
+    Then sou redirecionado para "/?filtro=pendentes"
+    And a lista exibe a tarefa "Ler livro"

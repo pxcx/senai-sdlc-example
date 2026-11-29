@@ -13,7 +13,7 @@ Feature: Limpar concluídas
       | Fica   |
     And a tarefa "Fica" é exibida como pendente
 
-  @US-008.CA-01
+  @US-008.CA-03
   Scenario: Remoção em lote preserva o filtro
     Given que existe a tarefa pendente "Fica"
     And que existe a tarefa concluída "Sai"
