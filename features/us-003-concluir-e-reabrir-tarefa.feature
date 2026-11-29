@@ -28,3 +28,10 @@ Feature: Concluir e reabrir tarefa
     And eu acesso a página principal com o filtro "pendentes"
     When eu aciono "Concluir" na tarefa "Ler livro"
     Then sou redirecionado para "/?filtro=pendentes"
+
+  @US-003.CA-03
+  Scenario: Id não numérico
+    Given que não existem tarefas
+    When eu envio um POST para "/tarefas/abc/alternar"
+    Then a resposta tem status 404
+    And a página exibe a mensagem "Tarefa não encontrada."

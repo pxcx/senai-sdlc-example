@@ -54,3 +54,19 @@ Feature: Criar tarefa
     When a aplicação é reiniciada usando o mesmo arquivo de banco
     And eu acesso a página principal
     Then a lista exibe a tarefa "Estudar Flask"
+
+  @US-001.CA-01
+  Scenario: Título com 1 caractere é aceito
+    Given que não existem tarefas
+    When eu crio a tarefa "X"
+    Then sou redirecionado para "/?filtro=todas"
+    And a lista exibe a tarefa "X"
+    And o título salvo no banco é "X"
+
+  @US-001.CA-06
+  Scenario: Filtro preservado
+    Given que não existem tarefas
+    And eu acesso a página principal com o filtro "pendentes"
+    When eu crio a tarefa "Nova"
+    Then sou redirecionado para "/?filtro=pendentes"
+    And a lista exibe a tarefa "Nova"

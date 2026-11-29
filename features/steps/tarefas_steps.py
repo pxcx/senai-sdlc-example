@@ -242,6 +242,18 @@ def alterar_titulo_n(context, titulo, n):
     salvar_edicao(context, titulo, "a" * n)
 
 
+@when('eu altero o título da tarefa "{titulo}" para um título vazio')
+def alterar_titulo_vazio(context, titulo):
+    salvar_edicao(context, titulo, "")
+
+
+@then("o título salvo no banco tem {n:d} caracteres")
+def titulo_salvo_n(context, n):
+    linhas = consultar_banco(context, "SELECT titulo FROM tarefas")
+    assert len(linhas) == 1, f"esperada 1 linha, obtidas {len(linhas)}"
+    assert len(linhas[0][0]) == n, f"tamanho obtido: {len(linhas[0][0])}"
+
+
 @then('o banco não contém tarefa com título "{titulo}"')
 def banco_sem_tarefa(context, titulo):
     resultado = consultar_banco(context, "SELECT COUNT(*) FROM tarefas WHERE titulo = ?", (titulo,))

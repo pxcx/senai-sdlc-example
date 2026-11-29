@@ -33,3 +33,11 @@ Feature: Listar tarefas
     When eu acesso a página principal
     Then a tarefa "Pagar conta" é exibida como pendente
     And a tarefa "Regar plantas" é exibida como concluída
+
+  @US-002.CA-03
+  Scenario: Lista vazia pelo filtro ativo
+    Given que existe a tarefa pendente "Só pendente"
+    When eu acesso a página principal com o filtro "concluidas"
+    Then a página exibe a mensagem "Nenhuma tarefa por aqui."
+    And a lista exibe 0 tarefas
+    And o formulário de nova tarefa está disponível
