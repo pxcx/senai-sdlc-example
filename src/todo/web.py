@@ -34,6 +34,7 @@ def _pagina_do_formulario():
 
 def _renderizar_inicio(filtro, pagina_bruta=None, *, erro=None, titulo_digitado="", status=200):
     total = service.total_paginas(filtro)
+    contagens = service.contagens_por_filtro()
     pagina = service.normalizar_pagina(pagina_bruta, total)
     return (
         render_template(
@@ -43,8 +44,10 @@ def _renderizar_inicio(filtro, pagina_bruta=None, *, erro=None, titulo_digitado=
             total_paginas=total,
             opcoes_filtro=service.OPCOES_FILTRO,
             filtro=filtro,
-            pendentes=service.contar_pendentes(),
-            concluidas=service.contar_concluidas(),
+            contagens=contagens,
+            progresso=service.progresso(contagens),
+            pendentes=contagens["pendentes"],
+            concluidas=contagens["concluidas"],
             erro=erro,
             titulo_digitado=titulo_digitado,
         ),

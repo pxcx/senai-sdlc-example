@@ -84,3 +84,55 @@ def campo_rotulo(context, texto):
 @then('o campo de nova tarefa tem o placeholder "{texto}"')
 def campo_placeholder(context, texto):
     assert _campo_nova_tarefa(context).get("placeholder") == texto
+
+
+def _texto(elemento):
+    return " ".join(elemento.get_text().split())
+
+
+@then('o link de filtro "{rotulo}" exibe a contagem {n:d}')
+def link_filtro_contagem(context, rotulo, n):
+    for link in context.pagina.select("nav.filtros a.filtro"):
+        nome = link.select_one(".rotulo")
+        if nome is not None and nome.get_text(strip=True) == rotulo:
+            contagem = link.select_one(".contagem")
+            assert contagem is not None, f"filtro {rotulo!r} sem elemento .contagem"
+            assert contagem.get_text(strip=True) == str(n), contagem.get_text(strip=True)
+            return
+    raise AssertionError(f"link de filtro {rotulo!r} não encontrado")
+
+
+def _elemento(context, seletor):
+    elemento = context.pagina.select_one(seletor)
+    assert elemento is not None, f"elemento {seletor!r} não encontrado"
+    return elemento
+
+
+@then('o bloco de progresso tem o rótulo "{texto}"')
+def progresso_rotulo(context, texto):
+    assert _texto(_elemento(context, ".progresso .progresso-rotulo")) == texto
+
+
+@then('o bloco de progresso exibe "{texto}"')
+def progresso_exibe(context, texto):
+    atual = _texto(_elemento(context, ".progresso .progresso-valor"))
+    assert atual == texto, atual
+
+
+@then('a barra de progresso tem value "{v}" e max "{m}"')
+def progresso_barra(context, v, m):
+    barra = _elemento(context, ".progresso progress")
+    assert barra.get("value") == v, barra.get("value")
+    assert barra.get("max") == m, barra.get("max")
+
+
+@then('o resumo compacto do progresso exibe "{texto}"')
+def progresso_compacto(context, texto):
+    atual = _texto(_elemento(context, ".progresso-compacto"))
+    assert atual == texto, atual
+
+
+@then("o contador de pendentes está dentro do bloco de progresso")
+def contador_dentro_do_progresso(context):
+    assert context.pagina.select_one(".progresso p.contador") is not None
+    assert len(context.pagina.select("p.contador")) == 1
