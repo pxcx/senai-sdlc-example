@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0011] Endurecimento de segurança: versões, limite de corpo e cabeçalhos — 2026-11-28
+
+- **Plano:** [docs/plans/done/0011-endurecimento-de-seguranca.md](plans/done/0011-endurecimento-de-seguranca.md)
+- **Cobre:** RNF-011, RNF-012, RNF-013 (nenhum CA de US)
+- **Resumo:** Todas as dependências agora têm teto de versão e `uv audit --locked` não encontra vulnerabilidades. Requisições com corpo acima de 16 KiB recebem 413 e uma página em pt-BR. Toda resposta inclui os cabeçalhos CSP, X-Frame-Options, nosniff e Referrer-Policy (ADR-0008).
+
 ## [0010] Cobertura BDD: filtro preservado, fronteiras e ids não numéricos — 2026-11-28
 
 - **Plano:** [docs/plans/done/0010-cobertura-bdd-filtro-fronteiras-e-ids.md](plans/done/0010-cobertura-bdd-filtro-fronteiras-e-ids.md)
