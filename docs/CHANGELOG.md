@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0013] Página preservada nas ações de escrita — 2026-11-28
+
+- **Plano:** [docs/plans/done/0013-pagina-preservada-nas-acoes.md](plans/done/0013-pagina-preservada-nas-acoes.md)
+- **Cobre:** US-009.CA-06, US-009.CA-07
+- **Resumo:** Criar uma tarefa agora leva à última página do filtro ativo. Concluir/reabrir, editar, excluir e limpar concluídas voltam à página em que o usuário estava, e a edição preserva a página mesmo no erro 400. Se a página deixar de existir, a listagem mostra a última página válida.
+
 ## [0012] Paginar listagem — 2026-11-28
 
 - **Plano:** [docs/plans/done/0012-paginar-listagem.md](plans/done/0012-paginar-listagem.md)
