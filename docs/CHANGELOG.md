@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0014] Base visual responsiva e acessibilidade estrutural — 2026-11-29
+
+- **Plano:** [docs/plans/done/0014-base-visual-responsiva.md](plans/done/0014-base-visual-responsiva.md)
+- **Cobre:** US-006.CA-04, US-012.CA-04, US-013.CA-01, US-013.CA-04, US-013.CA-05
+- **Resumo:** Folha de estilos única responsiva (desktop ≥ 768 px, mobile < 768 px) com fontes locais (Inter e Space Grotesk, OFL), sem JavaScript e sem mudar a CSP. Novo esqueleto de `base.html` com meta viewport, marca fora do `h1`, `aria-current` no filtro ativo, `svg` com `aria-hidden` e campo de nova tarefa rotulado.
+
 ## [Docs] Adoção dos mockups responsivos — 2026-11-28
 
 - **Tipo:** design
