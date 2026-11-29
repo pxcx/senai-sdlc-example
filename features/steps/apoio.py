@@ -41,3 +41,12 @@ def submeter_formulario(context, formulario, **campos):
 def consultar_banco(context, sql, params=()):
     with closing(sqlite3.connect(context.db_path)) as conexao:
         return conexao.execute(sql, params).fetchall()
+
+
+def inserir_tarefas(context, titulos, concluida=False):
+    with closing(sqlite3.connect(context.db_path)) as conexao:
+        conexao.executemany(
+            "INSERT INTO tarefas (titulo, concluida) VALUES (?, ?)",
+            [(titulo, int(concluida)) for titulo in titulos],
+        )
+        conexao.commit()

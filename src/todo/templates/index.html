@@ -36,6 +36,13 @@
 {% else %}
 <p class="vazia">Nenhuma tarefa por aqui.</p>
 {% endif %}
+{% if total_paginas > 1 %}
+<nav class="paginacao">
+  {% if pagina > 1 %}<a class="pagina-anterior" href="{{ url_inicio(filtro, pagina - 1) }}">Anterior</a>{% endif %}
+  <span class="pagina-atual">Página {{ pagina }} de {{ total_paginas }}</span>
+  {% if pagina < total_paginas %}<a class="pagina-proxima" href="{{ url_inicio(filtro, pagina + 1) }}">Próxima</a>{% endif %}
+</nav>
+{% endif %}
 {% if concluidas > 0 %}
 <form id="form-limpar-concluidas" method="post" action="{{ url_for('web.limpar_concluidas') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

@@ -1,6 +1,7 @@
 from apoio import (
     caminho_redirect,
     consultar_banco,
+    inserir_tarefas,
     registrar_resposta,
     submeter_formulario,
 )
@@ -278,3 +279,63 @@ def botao_limpar_visivel(context):
 @then('o botão "Limpar concluídas" não está visível')
 def botao_limpar_oculto(context):
     assert context.pagina.select_one("form#form-limpar-concluidas") is None
+
+
+@given('que existem {n:d} tarefas {estado} com o prefixo "{prefixo}"')
+def existem_tarefas_em_massa(context, n, estado, prefixo):
+    estados = {"pendentes": False, "concluídas": True}
+    assert estado in estados, f"estado desconhecido: {estado!r}"
+    inserir_tarefas(context, [f"{prefixo} {i}" for i in range(1, n + 1)], estados[estado])
+
+
+def _titulos_da_lista(context):
+    titulos = [s.get_text() for s in context.pagina.select("li.tarefa span.titulo")]
+    assert titulos, "a lista está vazia"
+    return titulos
+
+
+@then('a lista começa pela tarefa "{titulo}"')
+def lista_comeca_por(context, titulo):
+    assert _titulos_da_lista(context)[0] == titulo, _titulos_da_lista(context)[0]
+
+
+@then('a lista termina pela tarefa "{titulo}"')
+def lista_termina_por(context, titulo):
+    assert _titulos_da_lista(context)[-1] == titulo, _titulos_da_lista(context)[-1]
+
+
+@then('a paginação exibe "{texto}"')
+def paginacao_exibe(context, texto):
+    atual = context.pagina.select_one(".paginacao .pagina-atual")
+    assert atual is not None, "elemento .paginacao .pagina-atual não encontrado"
+    assert " ".join(atual.get_text().split()) == texto, atual.get_text()
+
+
+@then("a paginação não é exibida")
+def paginacao_oculta(context):
+    assert context.pagina.select_one(".paginacao") is None
+
+
+_LINKS_PAGINACAO = {"Anterior": "a.pagina-anterior", "Próxima": "a.pagina-proxima"}
+
+
+@then('o link "{rotulo}" da paginação leva a "{caminho}"')
+def link_paginacao_leva_a(context, rotulo, caminho):
+    link = context.pagina.select_one(_LINKS_PAGINACAO[rotulo])
+    assert link is not None, f"link {rotulo!r} não encontrado"
+    assert link.get_text(strip=True) == rotulo, link.get_text(strip=True)
+    assert link["href"] == caminho, link["href"]
+
+
+@then('o link "{rotulo}" da paginação não é exibido')
+def link_paginacao_oculto(context, rotulo):
+    assert context.pagina.select_one(_LINKS_PAGINACAO[rotulo]) is None
+
+
+@then('o link de filtro "{rotulo}" leva a "{caminho}"')
+def link_filtro_leva_a(context, rotulo, caminho):
+    for link in context.pagina.select("nav.filtros a.filtro"):
+        if link.get_text(strip=True) == rotulo:
+            assert link["href"] == caminho, link["href"]
+            return
+    raise AssertionError(f"link de filtro {rotulo!r} não encontrado")

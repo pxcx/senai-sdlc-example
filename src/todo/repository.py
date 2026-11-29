@@ -7,9 +7,9 @@ from pathlib import Path
 
 from flask import Flask, current_app, g
 
-_SELECT_TAREFAS = "SELECT id, titulo, concluida FROM tarefas ORDER BY id ASC"
+_SELECT_TAREFAS = "SELECT id, titulo, concluida FROM tarefas ORDER BY id ASC LIMIT ? OFFSET ?"
 _SELECT_TAREFAS_POR_ESTADO = (
-    "SELECT id, titulo, concluida FROM tarefas WHERE concluida = ? ORDER BY id ASC"
+    "SELECT id, titulo, concluida FROM tarefas WHERE concluida = ? ORDER BY id ASC LIMIT ? OFFSET ?"
 )
 
 
@@ -47,11 +47,20 @@ def criar_tarefa(titulo: str) -> int:
     return cursor.lastrowid
 
 
-def listar_tarefas(concluida: bool | None = None) -> list[sqlite3.Row]:
+def listar_tarefas(concluida: bool | None, *, limite: int, deslocamento: int) -> list[sqlite3.Row]:
     db = get_db()
     if concluida is None:
-        return db.execute(_SELECT_TAREFAS).fetchall()
-    return db.execute(_SELECT_TAREFAS_POR_ESTADO, (int(concluida),)).fetchall()
+        return db.execute(_SELECT_TAREFAS, (limite, deslocamento)).fetchall()
+    return db.execute(_SELECT_TAREFAS_POR_ESTADO, (int(concluida), limite, deslocamento)).fetchall()
+
+
+def contar_tarefas(concluida: bool | None) -> int:
+    db = get_db()
+    if concluida is None:
+        return db.execute("SELECT COUNT(*) FROM tarefas").fetchone()[0]
+    return db.execute(
+        "SELECT COUNT(*) FROM tarefas WHERE concluida = ?", (int(concluida),)
+    ).fetchone()[0]
 
 
 def alternar_tarefa(tarefa_id: int) -> bool:

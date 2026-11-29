@@ -36,7 +36,7 @@ def test_listagem_com_1000_tarefas(app, client):
 
 def _ids(app):
     with app.app_context():
-        return [t["id"] for t in repository.listar_tarefas()]
+        return [t["id"] for t in repository.listar_tarefas(None, limite=1000, deslocamento=0)]
 
 
 def test_operacoes_individuais(app, client, csrf_token):
