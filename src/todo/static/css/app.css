@@ -72,6 +72,8 @@ button, input[type="text"], .filtro, .editar, .link-voltar, nav.paginacao a {
 .pagina-inicio .lateral .marca,
 .pagina-inicio .lateral .progresso { display: none; }
 .cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.cabecalho time { display: block; color: var(--texto-secundario); font-size: 0.875rem; }
+.data-completa { display: none; }
 .progresso-compacto {
   padding: 4px 12px; border-radius: 999px; background: var(--superficie);
   border: 1px solid var(--borda); font-family: var(--fonte-titulo); font-weight: 600;
@@ -195,6 +197,8 @@ nav.paginacao a { display: inline-flex; align-items: center; color: var(--destaq
   .pagina-inicio .lateral .marca { display: flex; }
   .pagina-inicio .lateral .progresso { display: block; }
   .progresso-compacto { display: none; }
+  .data-curta { display: none; }
+  .data-completa { display: inline; }
   .contagem { display: inline; }
   nav.filtros { flex-direction: column; background: transparent; padding: 0; }
   .filtro { justify-content: flex-start; }

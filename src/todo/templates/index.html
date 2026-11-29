@@ -14,7 +14,13 @@
 </section>
 {% endblock %}
 {% block conteudo %}
-<header class="cabecalho"><h1>Tarefas</h1><span class="progresso-compacto">{{ progresso.concluidas }}/{{ progresso.total }}</span></header>
+<header class="cabecalho">
+<div class="cabecalho-textos">
+<time datetime="{{ data_hoje.iso }}"><span class="data-completa">{{ data_hoje.completa }}</span><span class="data-curta">{{ data_hoje.curta }}</span></time>
+<h1>{{ titulo_pagina }}</h1>
+</div>
+<span class="progresso-compacto">{{ progresso.concluidas }}/{{ progresso.total }}</span>
+</header>
 <main class="corpo">
 <form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

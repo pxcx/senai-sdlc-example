@@ -2,11 +2,17 @@
 
 import sqlite3
 from contextlib import closing
+from datetime import date
 from urllib.parse import urlsplit
 
 from bs4 import BeautifulSoup
 
 REDIRECTS = {301, 302, 303, 307, 308}
+HOJE_PADRAO = date(2026, 11, 28)
+
+
+def config_teste(db_path):
+    return {"TODO_DB_PATH": db_path, "TESTING": True, "HOJE": lambda: HOJE_PADRAO}
 
 
 def sopa(resposta):
