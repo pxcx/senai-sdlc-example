@@ -83,6 +83,17 @@ def contar_pendentes() -> int:
     return repository.contar_pendentes()
 
 
+def contagens_por_filtro() -> dict[str, int]:
+    pendentes = contar_pendentes()
+    concluidas = contar_concluidas()
+    return {"todas": pendentes + concluidas, "pendentes": pendentes, "concluidas": concluidas}
+
+
+def progresso(contagens: dict[str, int]) -> dict[str, int]:
+    total = contagens["todas"]
+    return {"concluidas": contagens["concluidas"], "total": total, "maximo": max(total, 1)}
+
+
 def obter_tarefa(tarefa_id: int):
     return repository.obter_tarefa(tarefa_id)
 

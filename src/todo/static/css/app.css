@@ -70,7 +70,24 @@ button, input[type="text"], .filtro, .editar, .link-voltar, nav.paginacao a {
 .corpo { padding: 16px; }
 .lateral { padding: 0 16px; }
 .pagina-inicio .lateral .marca,
-.pagina-inicio .lateral .contador { display: none; }
+.pagina-inicio .lateral .progresso { display: none; }
+.cabecalho { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.progresso-compacto {
+  padding: 4px 12px; border-radius: 999px; background: var(--superficie);
+  border: 1px solid var(--borda); font-family: var(--fonte-titulo); font-weight: 600;
+}
+.contagem { display: none; font-family: var(--fonte-titulo); margin-left: auto; }
+.progresso { padding: 16px 0; }
+.progresso-rotulo, .progresso-valor { display: block; font-family: var(--fonte-titulo); }
+.progresso-rotulo { color: var(--texto-secundario); font-weight: 500; }
+.progresso-valor { font-size: 24px; font-weight: 700; margin: 4px 0 8px; }
+progress {
+  appearance: none; -webkit-appearance: none; width: 100%; height: 8px;
+  border: 0; border-radius: 999px; background: var(--borda);
+}
+progress::-webkit-progress-bar { background: var(--borda); border-radius: 999px; }
+progress::-webkit-progress-value { background: var(--destaque); border-radius: 999px; }
+progress::-moz-progress-bar { background: var(--destaque); border-radius: 999px; }
 
 .marca { display: flex; align-items: center; gap: 10px; padding: 16px 0; font-weight: 700; font-size: 20px; }
 .marca-icone {
@@ -175,9 +192,10 @@ nav.paginacao a { display: inline-flex; align-items: center; color: var(--destaq
   .cabecalho { grid-area: cabecalho; order: 0; padding: 32px 40px 8px; }
   .corpo { grid-area: corpo; padding: 16px 40px 40px; }
   .pagina-simples .corpo { grid-row: 1 / -1; }
-  .pagina-inicio .lateral .marca,
-  .pagina-inicio .lateral .contador { display: flex; }
-  .pagina-inicio .lateral .contador { display: block; }
+  .pagina-inicio .lateral .marca { display: flex; }
+  .pagina-inicio .lateral .progresso { display: block; }
+  .progresso-compacto { display: none; }
+  .contagem { display: inline; }
   nav.filtros { flex-direction: column; background: transparent; padding: 0; }
   .filtro { justify-content: flex-start; }
   .pagina-inicio #form-nova-tarefa {

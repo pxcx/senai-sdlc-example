@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0015] Contagens por filtro e progresso geral — 2026-11-29
+
+- **Plano:** [docs/plans/done/0015-contagens-e-progresso.md](plans/done/0015-contagens-e-progresso.md)
+- **Cobre:** US-010.CA-01, US-010.CA-02, US-010.CA-03, US-011.CA-01, US-011.CA-02, US-011.CA-03, US-011.CA-04, US-011.CA-05
+- **Resumo:** Cada link de filtro exibe a contagem do seu filtro. A barra lateral ganhou o card "Progresso", que mostra "X de N" e um `<progress>` e inclui o contador de pendentes. No mobile, o cabeçalho mostra o selo compacto "X/N". Os valores reaproveitam as duas consultas COUNT existentes e não dependem do filtro nem da página.
+
 ## [0014] Base visual responsiva e acessibilidade estrutural — 2026-11-29
 
 - **Plano:** [docs/plans/done/0014-base-visual-responsiva.md](plans/done/0014-base-visual-responsiva.md)

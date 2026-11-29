@@ -3,13 +3,18 @@
 {% block lateral %}
 <nav class="filtros" aria-label="Filtros">
   {% for valor, rotulo in opcoes_filtro %}
-  <a class="filtro{% if filtro == valor %} ativo{% endif %}" href="{{ url_for('web.index', filtro=valor) }}"{% if filtro == valor %} aria-current="page"{% endif %}><span class="rotulo">{{ rotulo }}</span></a>
+  <a class="filtro{% if filtro == valor %} ativo{% endif %}" href="{{ url_for('web.index', filtro=valor) }}"{% if filtro == valor %} aria-current="page"{% endif %}><span class="rotulo">{{ rotulo }}</span><span class="contagem">{{ contagens[valor] }}</span></a>
   {% endfor %}
 </nav>
-<p class="contador">{{ pendentes }} {{ 'tarefa pendente' if pendentes == 1 else 'tarefas pendentes' }}</p>
+<section class="progresso" aria-labelledby="progresso-rotulo">
+  <span class="progresso-rotulo" id="progresso-rotulo">Progresso</span>
+  <span class="progresso-valor">{{ progresso.concluidas }} de {{ progresso.total }}</span>
+  <progress value="{{ progresso.concluidas }}" max="{{ progresso.maximo }}" aria-labelledby="progresso-rotulo"></progress>
+  <p class="contador">{{ pendentes }} {{ 'tarefa pendente' if pendentes == 1 else 'tarefas pendentes' }}</p>
+</section>
 {% endblock %}
 {% block conteudo %}
-<header class="cabecalho"><h1>Tarefas</h1></header>
+<header class="cabecalho"><h1>Tarefas</h1><span class="progresso-compacto">{{ progresso.concluidas }}/{{ progresso.total }}</span></header>
 <main class="corpo">
 <form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">

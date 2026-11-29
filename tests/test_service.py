@@ -147,3 +147,23 @@ def test_normalizar_pagina(valor, total, esperado):
 )
 def test_calcular_total_paginas(total, esperado):
     assert service.calcular_total_paginas(total) == esperado
+
+
+def test_contagens_por_filtro(app):
+    with app.app_context():
+        service.criar_tarefa("a")
+        service.criar_tarefa("b")
+        concluida = service.criar_tarefa("c")
+        service.alternar_tarefa(concluida)
+        assert service.contagens_por_filtro() == {"todas": 3, "pendentes": 2, "concluidas": 1}
+
+
+@pytest.mark.parametrize(
+    ("contagens", "esperado"),
+    [
+        ({"todas": 7, "pendentes": 4, "concluidas": 3}, {"concluidas": 3, "total": 7, "maximo": 7}),
+        ({"todas": 0, "pendentes": 0, "concluidas": 0}, {"concluidas": 0, "total": 0, "maximo": 1}),
+    ],
+)
+def test_progresso(contagens, esperado):
+    assert service.progresso(contagens) == esperado
