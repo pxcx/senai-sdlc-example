@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0017] Ações da tarefa com ícones e menu "Mais ações" — 2026-11-29
+
+- **Plano:** [docs/plans/done/0017-acoes-da-tarefa-em-menu.md](plans/done/0017-acoes-da-tarefa-em-menu.md)
+- **Cobre:** US-013.CA-02, US-013.CA-03
+- **Resumo:** Cada tarefa ganha botão de alternância com ícone e um botão "Mais ações" que abre, via `popovertarget`, um menu nativo com "Editar" e "Excluir" (folha inferior no mobile; em linha no desktop, sem o botão de menu). Os controles de ícone têm nome em texto visualmente oculto e `aria-describedby` apontando para o título. Sem JavaScript e sem mudança na CSP.
+
 ## [0016] Cabeçalho com data de hoje e título por filtro — 2026-11-29
 
 - **Plano:** [docs/plans/done/0016-cabecalho-data-e-titulo.md](plans/done/0016-cabecalho-data-e-titulo.md)
