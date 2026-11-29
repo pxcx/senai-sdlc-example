@@ -1,5 +1,6 @@
 from datetime import date
 
+from apoio import encontrar_item_tarefa
 from behave import given, then
 
 
@@ -170,3 +171,58 @@ def titulo_principal(context, texto):
     titulos = context.pagina.select("h1")
     assert len(titulos) == 1, f"esperado 1 h1, obtidos {len(titulos)}"
     assert titulos[0].get_text(strip=True) == texto, titulos[0].get_text(strip=True)
+
+
+def _item_e_id(context, titulo):
+    item = encontrar_item_tarefa(context.pagina, titulo)
+    return item, item["id"].removeprefix("tarefa-")
+
+
+@then('a tarefa "{titulo}" tem o botão "Mais ações" ligado ao menu de ações da própria tarefa')
+def tarefa_botao_mais_acoes(context, titulo):
+    item, n = _item_e_id(context, titulo)
+    botao = item.select_one("button.mais-acoes")
+    assert botao is not None and botao.parent is item, "li > button.mais-acoes não encontrado"
+    assert botao.get("type") == "button", botao.get("type")
+    assert botao.get_text(strip=True) == "Mais ações", botao.get_text(strip=True)
+    assert botao.get("popovertarget") == f"acoes-tarefa-{n}", botao.get("popovertarget")
+    menu = item.select_one(f"#acoes-tarefa-{n}")
+    assert menu is not None, f"menu #acoes-tarefa-{n} não encontrado"
+    assert menu.has_attr("popover"), "menu sem atributo popover"
+
+
+@then('o menu de ações da tarefa "{titulo}" contém o link "Editar" e o botão "Excluir"')
+def menu_contem_acoes(context, titulo):
+    item, n = _item_e_id(context, titulo)
+    menu = item.select_one(f"#acoes-tarefa-{n}")
+    assert menu is not None, f"menu #acoes-tarefa-{n} não encontrado"
+    editar = menu.select_one("a.editar")
+    assert editar is not None, "a.editar não encontrado no menu"
+    assert editar.get_text(strip=True) == "Editar", editar.get_text(strip=True)
+    excluir = menu.select_one("form.form-excluir button.excluir")
+    assert excluir is not None, "form.form-excluir button.excluir não encontrado no menu"
+    assert excluir.get_text(strip=True) == "Excluir", excluir.get_text(strip=True)
+
+
+@then('os controles da tarefa "{titulo}" têm nome acessível em texto oculto:')
+def controles_nome_acessivel(context, titulo):
+    item, n = _item_e_id(context, titulo)
+    titulo_el = item.select_one("span.titulo")
+    assert titulo_el.get("id") == f"titulo-tarefa-{n}", titulo_el.get("id")
+    for linha in context.table:
+        seletor, esperado = linha["controle"], linha["texto"]
+        el = item.select_one(seletor)
+        assert el is not None, f"controle {seletor!r} não encontrado"
+        oculto = el.select_one(".visualmente-oculto")
+        assert oculto is not None, f"{seletor}: sem .visualmente-oculto"
+        assert oculto.get_text(strip=True) == esperado, oculto.get_text(strip=True)
+        assert el.get_text(strip=True) == esperado, el.get_text(strip=True)
+        assert "aria-label" not in el.attrs, f"{seletor}: usa aria-label"
+        assert el.get("aria-describedby") == f"titulo-tarefa-{n}", el.get("aria-describedby")
+
+
+@then("os ids da página são únicos")
+def ids_unicos(context):
+    ids = [e["id"] for e in context.pagina.select("[id]")]
+    repetidos = sorted({i for i in ids if ids.count(i) > 1})
+    assert not repetidos, f"ids repetidos: {repetidos}"

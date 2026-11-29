@@ -34,20 +34,36 @@
 {% if tarefas %}
 <ul class="tarefas">
   {% for tarefa in tarefas %}
-  <li class="tarefa {{ 'concluida' if tarefa.concluida else 'pendente' }}" id="tarefa-{{ tarefa.id }}"><span class="titulo">{{ tarefa.titulo }}</span>
+  <li class="tarefa {{ 'concluida' if tarefa.concluida else 'pendente' }}" id="tarefa-{{ tarefa.id }}">
     <form class="form-alternar" method="post" action="{{ url_for('web.alternar', tarefa_id=tarefa.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="filtro" value="{{ filtro }}">
       <input type="hidden" name="pagina" value="{{ pagina }}">
-      <button type="submit" class="alternar">{{ 'Reabrir' if tarefa.concluida else 'Concluir' }}</button>
+      <button type="submit" class="alternar" aria-describedby="titulo-tarefa-{{ tarefa.id }}">
+        {% if tarefa.concluida %}<svg aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5L20 7"></path></svg>{% endif %}
+        <span class="visualmente-oculto">{{ 'Reabrir' if tarefa.concluida else 'Concluir' }}</span>
+      </button>
     </form>
-    <a class="editar" href="{{ url_edicao(tarefa.id, filtro, pagina) }}">Editar</a>
-    <form class="form-excluir" method="post" action="{{ url_for('web.excluir', tarefa_id=tarefa.id) }}">
-      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+    <span class="titulo" id="titulo-tarefa-{{ tarefa.id }}">{{ tarefa.titulo }}</span>
+    <button type="button" class="mais-acoes" popovertarget="acoes-tarefa-{{ tarefa.id }}" aria-describedby="titulo-tarefa-{{ tarefa.id }}">
+      <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5h.01M12 12h.01M12 19h.01"></path></svg>
+      <span class="visualmente-oculto">Mais ações</span>
+    </button>
+    <div class="acoes-tarefa" id="acoes-tarefa-{{ tarefa.id }}" popover>
+      <a class="editar" href="{{ url_edicao(tarefa.id, filtro, pagina) }}" aria-describedby="titulo-tarefa-{{ tarefa.id }}">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"></path></svg>
+        <span class="visualmente-oculto">Editar</span>
+      </a>
+      <form class="form-excluir" method="post" action="{{ url_for('web.excluir', tarefa_id=tarefa.id) }}">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="filtro" value="{{ filtro }}">
       <input type="hidden" name="pagina" value="{{ pagina }}">
-      <button type="submit" class="excluir">Excluir</button>
-    </form>
+        <button type="submit" class="excluir" aria-describedby="titulo-tarefa-{{ tarefa.id }}">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"></path></svg>
+          <span class="visualmente-oculto">Excluir</span>
+        </button>
+      </form>
+    </div>
   </li>
   {% endfor %}
 </ul>

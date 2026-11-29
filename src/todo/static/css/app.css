@@ -164,8 +164,40 @@ li.tarefa {
 li.tarefa .titulo { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 li.concluida .titulo { text-decoration: line-through; color: var(--texto-secundario); }
 li.tarefa form { margin: 0; }
-li.tarefa .editar, .link-voltar {
+.link-voltar {
   display: inline-flex; align-items: center; padding: 0 12px; color: var(--destaque);
+}
+li.tarefa { flex-wrap: nowrap; }
+li.tarefa .form-alternar { display: flex; }
+button.alternar {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; padding: 0; border: 0; background: transparent;
+}
+button.alternar::before {
+  content: ""; position: absolute; width: 24px; height: 24px; border-radius: 50%;
+  border: 2px solid var(--borda); background: var(--superficie);
+}
+button.alternar { position: relative; }
+button.alternar svg { position: relative; z-index: 1; }
+li.concluida button.alternar::before { background: var(--destaque); border-color: var(--destaque); }
+button.mais-acoes {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; padding: 0; border: 0; background: transparent; color: var(--texto-secundario);
+}
+.acoes-tarefa[popover] {
+  position: fixed; inset: auto 0 0 0; margin: 0; width: auto;
+  border: 0; border-top: 1px solid var(--borda); padding: 16px;
+  background: var(--superficie); color: var(--texto);
+}
+.acoes-tarefa::backdrop { background: rgba(22, 24, 29, 0.35); }
+.acoes-tarefa .visualmente-oculto {
+  position: static; width: auto; height: auto; margin: 0; overflow: visible;
+  clip: auto; white-space: normal;
+}
+.acoes-tarefa a.editar, .acoes-tarefa button.excluir {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 44px;
+  padding: 0 12px; border: 0; background: transparent; color: var(--texto);
+  text-decoration: none; text-align: left;
 }
 
 nav.paginacao { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 16px 0; }
@@ -213,4 +245,18 @@ nav.paginacao a { display: inline-flex; align-items: center; color: var(--destaq
   .pagina-inicio #form-limpar-concluidas {
     position: absolute; top: 32px; right: 40px; margin: 0;
   }
+  button.mais-acoes { display: none; }
+  .acoes-tarefa[popover],
+  .acoes-tarefa[popover]:not(:popover-open) {
+    display: flex; position: static; inset: auto; margin: 0; padding: 0; border: 0;
+    background: transparent; overflow: visible; width: auto; height: auto; color: inherit;
+  }
+  .acoes-tarefa .visualmente-oculto {
+    position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap;
+  }
+  .acoes-tarefa a.editar, .acoes-tarefa button.excluir {
+    justify-content: center; width: 44px; padding: 0; color: var(--texto-secundario);
+  }
+  .acoes-tarefa a.editar:hover, .acoes-tarefa button.excluir:hover { color: var(--texto); }
 }
