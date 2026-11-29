@@ -48,6 +48,8 @@ def _renderizar_inicio(filtro, pagina_bruta=None, *, erro=None, titulo_digitado=
             progresso=service.progresso(contagens),
             pendentes=contagens["pendentes"],
             concluidas=contagens["concluidas"],
+            data_hoje=service.formatar_data(service.hoje()),
+            titulo_pagina=service.titulo_do_filtro(filtro),
             erro=erro,
             titulo_digitado=titulo_digitado,
         ),

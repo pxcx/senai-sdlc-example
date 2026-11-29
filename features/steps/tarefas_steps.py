@@ -1,5 +1,6 @@
 from apoio import (
     caminho_redirect,
+    config_teste,
     consultar_banco,
     inserir_tarefas,
     registrar_resposta,
@@ -88,7 +89,7 @@ def criar_tarefa_n_caracteres(context, n):
 
 @when("a aplicação é reiniciada usando o mesmo arquivo de banco")
 def reiniciar_aplicacao(context):
-    context.app = create_app({"TODO_DB_PATH": context.db_path, "TESTING": True})
+    context.app = create_app(config_teste(context.db_path))
     context.cliente = context.app.test_client()
 
 

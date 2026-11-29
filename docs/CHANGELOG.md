@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0016] Cabeçalho com data de hoje e título por filtro — 2026-11-29
+
+- **Plano:** [docs/plans/done/0016-cabecalho-data-e-titulo.md](plans/done/0016-cabecalho-data-e-titulo.md)
+- **Cobre:** US-012.CA-01, US-012.CA-02, US-012.CA-03
+- **Resumo:** O cabeçalho mostra a data de hoje em pt-BR dentro de `<time datetime>`: completa no desktop e curta no mobile, com tabelas próprias e sem `locale`. A data vem de `app.config["HOJE"]`, injetável nos testes. O `h1` reflete o filtro ativo e mostra "Todas as tarefas" quando não há filtro ou o filtro é inválido.
+
 ## [0015] Contagens por filtro e progresso geral — 2026-11-29
 
 - **Plano:** [docs/plans/done/0015-contagens-e-progresso.md](plans/done/0015-contagens-e-progresso.md)

@@ -1,3 +1,5 @@
+from datetime import date
+
 import pytest
 
 from todo import service
@@ -167,3 +169,49 @@ def test_contagens_por_filtro(app):
 )
 def test_progresso(contagens, esperado):
     assert service.progresso(contagens) == esperado
+
+
+@pytest.mark.parametrize(
+    ("dia", "nome"),
+    [
+        (23, "Segunda-feira"),
+        (24, "Terça-feira"),
+        (25, "Quarta-feira"),
+        (26, "Quinta-feira"),
+        (27, "Sexta-feira"),
+        (28, "Sábado"),
+        (29, "Domingo"),
+    ],
+)
+def test_formatar_data_dias_da_semana(dia, nome):
+    r = service.formatar_data(date(2026, 11, dia))
+    assert r["completa"] == f"{nome}, {dia} de novembro"
+    assert r["curta"] == f"{nome}, {dia} nov"
+
+
+@pytest.mark.parametrize(
+    ("mes", "nome", "curto"),
+    [
+        (m, n, c)
+        for m, (n, c) in enumerate(zip(service.MESES, service.MESES_CURTOS, strict=True), 1)
+    ],
+)
+def test_formatar_data_meses(mes, nome, curto):
+    r = service.formatar_data(date(2026, mes, 1))
+    assert r["iso"] == f"2026-{mes:02d}-01"
+    assert r["completa"].endswith(f"1 de {nome}")
+    assert r["curta"].endswith(f"1 {curto}")
+
+
+@pytest.mark.parametrize(
+    ("filtro", "titulo"),
+    [
+        ("todas", "Todas as tarefas"),
+        ("pendentes", "Tarefas pendentes"),
+        ("concluidas", "Tarefas concluídas"),
+        ("xyz", "Todas as tarefas"),
+        (None, "Todas as tarefas"),
+    ],
+)
+def test_titulo_do_filtro(filtro, titulo):
+    assert service.titulo_do_filtro(filtro) == titulo

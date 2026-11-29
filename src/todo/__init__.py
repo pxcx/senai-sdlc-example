@@ -1,5 +1,6 @@
 """Aplicação Todo List."""
 
+import datetime
 import os
 import secrets
 from collections.abc import Mapping
@@ -30,6 +31,7 @@ def create_app(config: Mapping[str, Any] | None = None) -> Flask:
     app.config.from_mapping(
         SECRET_KEY=os.environ.get("TODO_SECRET_KEY") or secrets.token_hex(32),
         MAX_CONTENT_LENGTH=16 * 1024,
+        HOJE=datetime.date.today,
         TODO_DB_PATH=os.environ.get("TODO_DB_PATH", "instance/todo.db"),
     )
     if config:

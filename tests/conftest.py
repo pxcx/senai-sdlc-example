@@ -1,3 +1,5 @@
+import datetime
+
 import pytest
 
 from todo import create_app
@@ -5,7 +7,13 @@ from todo import create_app
 
 @pytest.fixture
 def app(tmp_path):
-    return create_app({"TODO_DB_PATH": str(tmp_path / "todo.db"), "TESTING": True})
+    return create_app(
+        {
+            "TODO_DB_PATH": str(tmp_path / "todo.db"),
+            "TESTING": True,
+            "HOJE": lambda: datetime.date(2026, 11, 28),
+        }
+    )
 
 
 @pytest.fixture

@@ -1,6 +1,9 @@
 """Regras de negócio e validação das tarefas."""
 
 import math
+from datetime import date
+
+from flask import current_app
 
 from todo import repository
 
@@ -14,6 +17,35 @@ OPCOES_FILTRO = (
     ("pendentes", "Pendentes"),
     ("concluidas", "Concluídas"),
 )
+DIAS_DA_SEMANA = (
+    "Segunda-feira",
+    "Terça-feira",
+    "Quarta-feira",
+    "Quinta-feira",
+    "Sexta-feira",
+    "Sábado",
+    "Domingo",
+)
+MESES = (
+    "janeiro",
+    "fevereiro",
+    "março",
+    "abril",
+    "maio",
+    "junho",
+    "julho",
+    "agosto",
+    "setembro",
+    "outubro",
+    "novembro",
+    "dezembro",
+)
+MESES_CURTOS = ("jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez")
+TITULOS_FILTRO = {
+    "todas": "Todas as tarefas",
+    "pendentes": "Tarefas pendentes",
+    "concluidas": "Tarefas concluídas",
+}
 _CONCLUIDA_POR_FILTRO = {"todas": None, "pendentes": False, "concluidas": True}
 
 
@@ -38,6 +70,23 @@ def normalizar_filtro(valor) -> str:
 
 def concluida_do_filtro(filtro) -> bool | None:
     return _CONCLUIDA_POR_FILTRO[normalizar_filtro(filtro)]
+
+
+def formatar_data(data: date) -> dict[str, str]:
+    dia = DIAS_DA_SEMANA[data.weekday()]
+    return {
+        "iso": data.isoformat(),
+        "completa": f"{dia}, {data.day} de {MESES[data.month - 1]}",
+        "curta": f"{dia}, {data.day} {MESES_CURTOS[data.month - 1]}",
+    }
+
+
+def hoje() -> date:
+    return current_app.config["HOJE"]()
+
+
+def titulo_do_filtro(filtro) -> str:
+    return TITULOS_FILTRO[normalizar_filtro(filtro)]
 
 
 def criar_tarefa(titulo_bruto: str | None) -> int:

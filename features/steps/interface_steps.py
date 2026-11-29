@@ -1,4 +1,6 @@
-from behave import then
+from datetime import date
+
+from behave import given, then
 
 
 @then('somente o filtro "{rotulo}" tem aria-current "{valor}"')
@@ -136,3 +138,35 @@ def progresso_compacto(context, texto):
 def contador_dentro_do_progresso(context):
     assert context.pagina.select_one(".progresso p.contador") is not None
     assert len(context.pagina.select("p.contador")) == 1
+
+
+@given('que hoje é "{data}"')
+def definir_hoje(context, data):
+    dia = date.fromisoformat(data)
+    context.app.config["HOJE"] = lambda: dia
+
+
+@then('o cabeçalho exibe a data "{iso}"')
+def cabecalho_data(context, iso):
+    assert context.pagina.select_one(f'header.cabecalho time[datetime="{iso}"]') is not None, (
+        f"time[datetime={iso!r}] não encontrado no cabeçalho"
+    )
+
+
+@then('a data completa é "{texto}"')
+def data_completa(context, texto):
+    atual = _texto(_elemento(context, "time .data-completa"))
+    assert atual == texto, atual
+
+
+@then('a data curta é "{texto}"')
+def data_curta(context, texto):
+    atual = _texto(_elemento(context, "time .data-curta"))
+    assert atual == texto, atual
+
+
+@then('o título principal é "{texto}"')
+def titulo_principal(context, texto):
+    titulos = context.pagina.select("h1")
+    assert len(titulos) == 1, f"esperado 1 h1, obtidos {len(titulos)}"
+    assert titulos[0].get_text(strip=True) == texto, titulos[0].get_text(strip=True)
