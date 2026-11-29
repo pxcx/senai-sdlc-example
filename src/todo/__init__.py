@@ -6,11 +6,9 @@ from collections.abc import Mapping
 from typing import Any
 
 from flask import Flask
-from flask_wtf import CSRFProtect
 
-csrf = CSRFProtect()
-
-from . import repository, web  # noqa: E402
+from . import repository, web
+from .extensions import csrf
 
 
 def create_app(config: Mapping[str, Any] | None = None) -> Flask:
