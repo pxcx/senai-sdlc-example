@@ -29,6 +29,7 @@
 > - A listagem é paginada com 20 tarefas por página; a página é passada pela query string `pagina` (inteiro a partir de 1, padrão 1). Quando a página é 1, o parâmetro `pagina` é omitido das URLs geradas pela aplicação (ex.: `/?filtro=todas`).
 > - Toda ação de escrita é um formulário HTML `POST` que, em caso de sucesso, responde com redirecionamento (HTTP 303) para a página principal preservando o filtro ativo e a página (padrão POST-redirect-GET); a criação é a exceção quanto à página e leva à última página do filtro ativo (US-009.CA-06).
 > - Mensagens de erro de validação são exibidas na própria página, com status HTTP 400.
+> - O visual segue os mockups de `docs/mockups/` (`desktop.dc.html` e `mobile.dc.html`). Os CAs verificam a estrutura do HTML; a fidelidade visual é conferida por revisão manual (RNF-015, ADR-0010).
 
 ### [US-001] Criar tarefa
 
@@ -108,7 +109,7 @@
 - **[CA-01] Filtro "todas":** `GET /` ou `GET /?filtro=todas` lista todas as tarefas.
 - **[CA-02] Filtro "pendentes":** `GET /?filtro=pendentes` lista somente as tarefas pendentes.
 - **[CA-03] Filtro "concluídas":** `GET /?filtro=concluidas` lista somente as tarefas concluídas.
-- **[CA-04] Filtro ativo destacado:** o link do filtro ativo é marcado no HTML (ex.: classe `ativo`), e os três links de filtro estão sempre presentes.
+- **[CA-04] Filtro ativo destacado:** o link do filtro ativo é marcado no HTML com a classe `ativo` e o atributo `aria-current="page"` (os demais links não têm `aria-current`), e os três links de filtro estão sempre presentes.
 - **[CA-05] Filtro inválido:** um valor de `filtro` desconhecido é tratado como `todas` (status 200, todas as tarefas listadas).
 
 ### [US-007] Contador de pendentes
@@ -150,6 +151,59 @@
 - **[CA-06] Criar leva à última página:** ao criar uma tarefa, o redirecionamento vai para a última página do filtro ativo (ex.: com 20 tarefas e o filtro `todas`, criar a 21ª redireciona para `/?filtro=todas&pagina=2`), onde a nova tarefa é exibida quando o filtro é `todas` ou `pendentes`.
 - **[CA-07] Página preservada nas demais ações:** ao concluir/reabrir, editar, excluir ou limpar concluídas estando na página P > 1, o redirecionamento volta para o mesmo filtro e para `pagina=P`; se, após a ação, a página P deixar de existir, é exibida a última página válida (conforme CA-03).
 
+### [US-010] Contagens por filtro
+
+**Narrativa:**
+- **Como** usuário local,
+- **Quero** ver quantas tarefas há em cada filtro,
+- **Para** saber o tamanho de cada lista antes de abri-la.
+
+**Critérios de Aceitação:**
+- **[CA-01] Contagem em cada filtro:** com 4 tarefas pendentes e 3 concluídas, os links de filtro exibem, além do rótulo, as contagens "Todas" 7, "Pendentes" 4 e "Concluídas" 3 (rótulo e número em elementos separados dentro do link, ex.: `.rotulo` e `.contagem`).
+- **[CA-02] Independente do filtro e da página:** as três contagens consideram todas as tarefas do banco e são as mesmas em qualquer filtro ativo e em qualquer página (ex.: `GET /?filtro=concluidas&pagina=2`).
+- **[CA-03] Contagem zero:** sem nenhuma tarefa cadastrada, as três contagens exibem 0.
+
+### [US-011] Progresso geral
+
+**Narrativa:**
+- **Como** usuário local,
+- **Quero** ver quantas das minhas tarefas já concluí,
+- **Para** acompanhar meu avanço de relance.
+
+**Critérios de Aceitação:**
+- **[CA-01] Progresso "X de N":** com 3 tarefas concluídas de um total de 7, a página principal exibe um bloco de progresso (`.progresso`) com o rótulo "Progresso", o texto "3 de 7" e um elemento `<progress>` com `value="3"` e `max="7"`.
+- **[CA-02] Resumo compacto:** a página exibe também o resumo compacto "3/7" (`.progresso-compacto`), usado no layout mobile.
+- **[CA-03] Independente do filtro e da página:** os valores de progresso consideram todas as tarefas e são os mesmos em qualquer filtro ativo e em qualquer página.
+- **[CA-04] Sem tarefas:** sem nenhuma tarefa cadastrada, o bloco exibe "0 de 0", o resumo compacto exibe "0/0" e o `<progress>` tem `value="0"` e `max="1"`.
+- **[CA-05] Contador de pendentes no bloco:** o contador de pendentes da US-007 (`p.contador`) é exibido dentro do bloco de progresso, com o mesmo texto e as mesmas regras da US-007.
+
+### [US-012] Cabeçalho com data e título do filtro
+
+**Narrativa:**
+- **Como** usuário local,
+- **Quero** ver a data de hoje e o nome da lista que estou vendo,
+- **Para** me situar ao abrir a aplicação.
+
+**Critérios de Aceitação:**
+- **[CA-01] Data por extenso:** com a data de hoje 2026-11-28 (sábado), o cabeçalho exibe um elemento `<time datetime="2026-11-28">` contendo a forma completa "Sábado, 28 de novembro" (`.data-completa`) e a forma curta "Sábado, 28 nov" (`.data-curta`).
+- **[CA-02] Nomes em pt-BR:** os dias da semana são "Domingo", "Segunda-feira", "Terça-feira", "Quarta-feira", "Quinta-feira", "Sexta-feira" e "Sábado"; os meses completos são "janeiro" a "dezembro" em minúsculas e os curtos são "jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"; o dia do mês não tem zero à esquerda (ex.: 2026-03-02 → "Segunda-feira, 2 de março" e "Segunda-feira, 2 mar"). Os nomes não dependem do `locale` do sistema.
+- **[CA-03] Título segue o filtro:** o `h1` da página principal é "Todas as tarefas" com o filtro `todas` (inclusive filtro ausente ou inválido), "Tarefas pendentes" com `pendentes` e "Tarefas concluídas" com `concluidas`.
+- **[CA-04] Marca da aplicação:** a página principal exibe a marca "Tarefas" (`.marca`) fora do `h1`.
+
+### [US-013] Interface responsiva
+
+**Narrativa:**
+- **Como** usuário local,
+- **Quero** uma interface agradável tanto no computador quanto no celular,
+- **Para** usar a lista com conforto em qualquer tela.
+
+**Critérios de Aceitação:**
+- **[CA-01] Página preparada para telas pequenas:** toda página HTML da aplicação (principal, edição, 404 e 413) inclui `<meta name="viewport" content="width=device-width, initial-scale=1">` e uma folha de estilos servida de `/static/`, e não contém atributos `style`, elementos `<style>` nem elementos `<script>`.
+- **[CA-02] Ações agrupadas em menu:** cada tarefa tem um botão "Mais ações" (`button.mais-acoes`) com `popovertarget` apontando para um elemento da própria tarefa com o atributo `popover` e id `acoes-tarefa-<id>`; esse elemento contém o link "Editar" (`a.editar`) e o formulário de exclusão com o botão "Excluir".
+- **[CA-03] Botões de ícone com nome acessível:** os botões "Concluir"/"Reabrir", "Excluir" e "Mais ações" e o link "Editar" têm o texto correspondente no próprio conteúdo (visualmente oculto, `.visualmente-oculto`), sem depender de `aria-label`, e referenciam por `aria-describedby` o id do título da tarefa (`titulo-tarefa-<id>`).
+- **[CA-04] Ícones ignorados por leitores de tela:** todo `<svg>` decorativo da interface tem `aria-hidden="true"`.
+- **[CA-05] Campo de nova tarefa rotulado:** o campo de título do formulário de nova tarefa tem um `<label>` associado com o texto "Nova tarefa" (pode ser visualmente oculto) e o placeholder "O que você precisa fazer?".
+
 ## 4. Requisitos funcionais
 
 | ID | Descrição | USs relacionadas |
@@ -167,6 +221,10 @@
 | RF-011 | Operações sobre id inexistente devem responder 404 com a página "Tarefa não encontrada.". | US-003, US-004, US-005 |
 | RF-012 | A interface deve funcionar integralmente sem JavaScript, apenas com links e formulários HTML, em pt-BR. | todas |
 | RF-013 | O sistema deve paginar a listagem com 20 tarefas por página via query string `pagina` (a partir de 1), com links "Anterior"/"Próxima" e o texto "Página X de Y", ajustando valores inválidos para a página 1 ou para a última página. | US-009 |
+| RF-014 | O sistema deve exibir, em cada link de filtro, o total de tarefas daquele filtro, independentemente do filtro ativo e da página. | US-010 |
+| RF-015 | O sistema deve exibir o progresso geral (concluídas de total) como texto "X de N", resumo "X/N" e elemento `<progress>`, independentemente do filtro ativo e da página. | US-011 |
+| RF-016 | O sistema deve exibir no cabeçalho a data de hoje por extenso em pt-BR (horário local do servidor) e um título que reflete o filtro ativo. | US-012 |
+| RF-017 | A interface deve ser responsiva com um único HTML por página (layout desktop a partir de 768 px de largura, mobile abaixo), sem JavaScript, com as ações de editar/excluir agrupadas num elemento `popover`, seguindo os mockups de `docs/mockups/`. | US-013 |
 
 ## 5. Requisitos não funcionais
 
@@ -188,12 +246,14 @@
 | RNF-012 | Segurança / Recursos | O corpo de qualquer requisição é limitado a 16 KiB (`MAX_CONTENT_LENGTH`); corpo maior responde 413 com a página em pt-BR "Requisição muito grande." e não altera dados. | Teste pytest enviando POST com corpo > 16 KiB |
 | RNF-013 | Segurança | Toda resposta HTTP inclui os cabeçalhos `Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` e `Referrer-Policy: same-origin` (inclusive em respostas 303, 400, 404 e 413). | Teste pytest verificando os cabeçalhos em respostas de cada tipo |
 | RNF-014 | Recursos / Performance | A listagem lê do banco no máximo uma página de tarefas (20 linhas), com `LIMIT ? OFFSET ?` parametrizados, e obtém o total com `COUNT(*)`; nenhuma consulta carrega a tabela inteira para paginar em memória. | Revisão de código; teste unitário do repositório; RNF-007 continua valendo |
+| RNF-015 | Acessibilidade | A interface atende WCAG 2.1 AA: botões de ícone têm nome acessível por texto visualmente oculto, campos têm `<label>`, ícones são `aria-hidden`, filtro ativo usa `aria-current`, alvos de toque têm no mínimo 44×44 px e o contraste de texto é de no mínimo 4,5:1 (3:1 para elementos gráficos e texto grande). A fidelidade aos mockups de `docs/mockups/` também é revisada. | Cenários US-013/US-006.CA-04 (estrutura); revisão manual de tamanho, contraste e fidelidade visual registrada no relatório de `/validar` |
+| RNF-016 | Segurança / Recursos | Nenhuma página carrega recurso externo: CSS e fontes vêm somente de `/static/` (fontes Inter e Space Grotesk auto-hospedadas em woff2, com o arquivo de licença OFL versionado junto). A CSP do RNF-013 permanece inalterada. | Teste pytest verificando que todo `href`/`src` de `<link>`, `<img>` e `<script>` é relativo à própria origem e que os arquivos estáticos referenciados respondem 200; revisão do CSS (`@font-face` só com URLs locais) |
 
 ## 6. Premissas, restrições e dependências
 
-- **Premissas:** uso por um único usuário, na própria máquina; navegador moderno qualquer; volume de até alguns milhares de tarefas.
+- **Premissas:** uso por um único usuário, na própria máquina; navegador moderno (o menu "Mais ações" usa o atributo `popover`, disponível desde Chrome 114, Safari 17 e Firefox 125; em navegadores sem suporte as ações aparecem sempre visíveis); volume de até alguns milhares de tarefas.
 - **Restrições:** Python 3.12 gerenciado por `uv`; sem JavaScript; sem serviços externos; textos da interface em pt-BR.
-- **Dependências:** Flask, Jinja2 (via Flask), Flask-WTF; dev: behave, pytest, beautifulsoup4, ruff. SQLite via biblioteca padrão (`sqlite3`). Todas com limite superior de versão (RNF-011). A auditoria de dependências (`uv audit`) consulta a base OSV e exige acesso à rede.
+- **Dependências:** Flask, Jinja2 (via Flask), Flask-WTF; dev: behave, pytest, beautifulsoup4, ruff. SQLite via biblioteca padrão (`sqlite3`). Fontes Inter e Space Grotesk (licença SIL OFL 1.1) versionadas em `src/todo/static/fonts/`, sem dependência de serviço externo. Todas com limite superior de versão (RNF-011). A auditoria de dependências (`uv audit`) consulta a base OSV e exige acesso à rede.
 
 ## 7. Fora de escopo
 
@@ -206,3 +266,7 @@
 - Desfazer exclusão e confirmação de exclusão.
 - Deploy, empacotamento para produção ou exposição na internet.
 - Links numerados de página e tamanho de página configurável pelo usuário.
+- Troca de cor de destaque/tema e modo escuro (cor de destaque fixa `#4F46E5`).
+- Progresso "de hoje" (por data de conclusão) e registro da data de conclusão das tarefas.
+- Edição de título na própria linha da lista (a edição continua em página própria).
+- Testes automatizados de regressão visual (screenshots); a fidelidade visual é revisada manualmente.

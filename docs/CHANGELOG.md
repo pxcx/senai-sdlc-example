@@ -17,6 +17,11 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [Docs] Adoção dos mockups responsivos — 2026-11-28
+
+- **Tipo:** design
+- **Resumo:** Adotados os mockups de `docs/mockups/`. PRD: novas US-010 (contagens por filtro), US-011 (progresso geral), US-012 (cabeçalho com data e título do filtro) e US-013 (interface responsiva); US-006.CA-04 passa a exigir `aria-current`; novos RF-014 a RF-017 e RNF-015 (acessibilidade) e RNF-016 (recursos locais). ARCHITECTURE: seções "Interface e sistema visual" e "Data de hoje", ADR-0010 a ADR-0012. Planos gerados: 0014–0017.
+
 ## [0013] Página preservada nas ações de escrita — 2026-11-28
 
 - **Plano:** [docs/plans/done/0013-pagina-preservada-nas-acoes.md](plans/done/0013-pagina-preservada-nas-acoes.md)
