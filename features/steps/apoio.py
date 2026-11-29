@@ -56,3 +56,11 @@ def inserir_tarefas(context, titulos, concluida=False):
             [(titulo, int(concluida)) for titulo in titulos],
         )
         conexao.commit()
+
+
+def encontrar_item_tarefa(pagina, titulo):
+    for item in pagina.select("li.tarefa"):
+        span = item.select_one("span.titulo")
+        if span is not None and span.get_text() == titulo:
+            return item
+    raise AssertionError(f"tarefa {titulo!r} não encontrada na lista")
