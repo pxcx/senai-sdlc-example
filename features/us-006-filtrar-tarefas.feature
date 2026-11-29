@@ -54,3 +54,9 @@ Feature: Filtrar tarefas
       | Pendente A  |
       | Concluída B |
     And o filtro ativo é "Todas"
+
+  @US-006.CA-04
+  Scenario: Filtro ativo marcado com aria-current
+    When eu acesso a página principal com o filtro "concluidas"
+    Then o filtro ativo é "Concluídas"
+    And somente o filtro "Concluídas" tem aria-current "page"

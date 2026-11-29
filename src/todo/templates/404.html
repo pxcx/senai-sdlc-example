@@ -1,6 +1,8 @@
 {% extends "base.html" %}
 {% block titulo %}Tarefa não encontrada{% endblock %}
 {% block conteudo %}
+<main class="corpo">
 <h1>Tarefa não encontrada.</h1>
-<a href="{{ url_for('web.index') }}">Voltar para a lista</a>
+<a class="link-voltar" href="{{ url_for('web.index') }}">Voltar para a lista</a>
+</main>
 {% endblock %}
