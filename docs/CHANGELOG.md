@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0009] Extensões e tradução do filtro no serviço — 2026-11-28
+
+- **Plano:** [docs/plans/done/0009-extensoes-e-filtro-no-servico.md](plans/done/0009-extensoes-e-filtro-no-servico.md)
+- **Cobre:** — (refatoração sem mudança de comportamento)
+- **Resumo:** A instância `CSRFProtect` foi movida para `src/todo/extensions.py`, o que elimina o `noqa: E402`. A tradução do filtro (`todas`/`pendentes`/`concluidas`) para `concluida: bool | None` agora fica no serviço, e o repositório deixou de conhecer o vocabulário de filtros.
+
 ## [Docs] Sugestões da validação 2026-11-28 e paginação — 2026-11-28
 
 - **Tipo:** design

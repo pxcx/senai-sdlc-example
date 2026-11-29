@@ -109,3 +109,17 @@ def test_limpar_concluidas_em_lote(app):
         assert service.limpar_concluidas() == 2
         assert service.contar_concluidas() == 0
         assert [t["titulo"] for t in service.listar_tarefas()] == ["fica"]
+
+
+@pytest.mark.parametrize(
+    ("filtro", "esperado"),
+    [
+        ("todas", None),
+        ("pendentes", False),
+        ("concluidas", True),
+        ("xyz", None),
+        (None, None),
+    ],
+)
+def test_concluida_do_filtro(filtro, esperado):
+    assert service.concluida_do_filtro(filtro) is esperado

@@ -11,6 +11,7 @@ OPCOES_FILTRO = (
     ("pendentes", "Pendentes"),
     ("concluidas", "Concluídas"),
 )
+_CONCLUIDA_POR_FILTRO = {"todas": None, "pendentes": False, "concluidas": True}
 
 
 class ErroValidacao(ValueError):
@@ -32,12 +33,16 @@ def normalizar_filtro(valor) -> str:
     return valor if valor in FILTROS else "todas"
 
 
+def concluida_do_filtro(filtro) -> bool | None:
+    return _CONCLUIDA_POR_FILTRO[normalizar_filtro(filtro)]
+
+
 def criar_tarefa(titulo_bruto: str | None) -> int:
     return repository.criar_tarefa(validar_titulo(titulo_bruto))
 
 
 def listar_tarefas(filtro=None):
-    return repository.listar_tarefas(normalizar_filtro(filtro))
+    return repository.listar_tarefas(concluida_do_filtro(filtro))
 
 
 def alternar_tarefa(tarefa_id: int) -> bool:

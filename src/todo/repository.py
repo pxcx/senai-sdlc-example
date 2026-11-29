@@ -7,7 +7,10 @@ from pathlib import Path
 
 from flask import Flask, current_app, g
 
-_SELECT_FILTRADO = "SELECT id, titulo, concluida FROM tarefas WHERE concluida = ? ORDER BY id ASC"
+_SELECT_TAREFAS = "SELECT id, titulo, concluida FROM tarefas ORDER BY id ASC"
+_SELECT_TAREFAS_POR_ESTADO = (
+    "SELECT id, titulo, concluida FROM tarefas WHERE concluida = ? ORDER BY id ASC"
+)
 
 
 def init_db(db_path: str) -> None:
@@ -44,15 +47,11 @@ def criar_tarefa(titulo: str) -> int:
     return cursor.lastrowid
 
 
-def listar_tarefas(filtro: str = "todas") -> list[sqlite3.Row]:
+def listar_tarefas(concluida: bool | None = None) -> list[sqlite3.Row]:
     db = get_db()
-    if filtro == "pendentes":
-        sql, params = _SELECT_FILTRADO, (0,)
-    elif filtro == "concluidas":
-        sql, params = _SELECT_FILTRADO, (1,)
-    else:
-        return db.execute("SELECT id, titulo, concluida FROM tarefas ORDER BY id ASC").fetchall()
-    return db.execute(sql, params).fetchall()
+    if concluida is None:
+        return db.execute(_SELECT_TAREFAS).fetchall()
+    return db.execute(_SELECT_TAREFAS_POR_ESTADO, (int(concluida),)).fetchall()
 
 
 def alternar_tarefa(tarefa_id: int) -> bool:

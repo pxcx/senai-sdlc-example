@@ -3,7 +3,7 @@ import sqlite3
 
 import pytest
 
-from todo import create_app
+from todo import create_app, repository
 from todo.repository import get_db
 
 
@@ -35,3 +35,13 @@ def test_conexao_fechada_com_erro(app):
         raise RuntimeError("falha")
     with pytest.raises(sqlite3.ProgrammingError):
         conn.execute("SELECT 1")
+
+
+def test_listar_tarefas_por_estado(app):
+    with app.app_context():
+        a = repository.criar_tarefa("a")
+        b = repository.criar_tarefa("b")
+        repository.alternar_tarefa(b)
+        assert [t["id"] for t in repository.listar_tarefas(None)] == [a, b]
+        assert [t["id"] for t in repository.listar_tarefas(False)] == [a]
+        assert [t["id"] for t in repository.listar_tarefas(True)] == [b]
