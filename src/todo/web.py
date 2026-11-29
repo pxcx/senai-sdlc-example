@@ -99,3 +99,8 @@ def limpar_concluidas():
 @bp.app_errorhandler(404)
 def nao_encontrada(_erro):
     return render_template("404.html"), 404
+
+
+@bp.app_errorhandler(413)
+def requisicao_muito_grande(_erro):
+    return render_template("413.html"), 413

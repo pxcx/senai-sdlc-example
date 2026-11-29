@@ -3,10 +3,10 @@ name = "todo"
 version = "0.1.0"
 description = "Todo List web local, em pt-BR"
 requires-python = ">=3.12,<3.13"
-dependencies = ["flask>=3.0,<4", "flask-wtf>=1.2"]
+dependencies = ["flask>=3.0,<4", "flask-wtf>=1.2,<2"]
 
 [dependency-groups]
-dev = ["behave>=1.2.6", "pytest>=8", "beautifulsoup4>=4.12", "ruff>=0.6"]
+dev = ["behave>=1.2.6,<2", "pytest>=8,<10", "beautifulsoup4>=4.12,<5", "ruff>=0.6,<0.18"]
 
 [build-system]
 requires = ["hatchling"]

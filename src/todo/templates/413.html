@@ -1,0 +1,6 @@
+{% extends "base.html" %}
+{% block titulo %}Requisição muito grande{% endblock %}
+{% block conteudo %}
+<h1>Requisição muito grande.</h1>
+<a href="{{ url_for('web.index') }}">Voltar para a lista</a>
+{% endblock %}
