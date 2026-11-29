@@ -21,6 +21,12 @@ def acessar_com_filtro(context, filtro):
     registrar_resposta(context, context.cliente.get(context.url_atual))
 
 
+@step('eu acesso a página principal com o filtro "{filtro}" na página {pagina:d}')
+def acessar_com_filtro_e_pagina(context, filtro, pagina):
+    context.url_atual = f"/?filtro={filtro}&pagina={pagina}"
+    registrar_resposta(context, context.cliente.get(context.url_atual))
+
+
 @step('eu acesso "{caminho}"')
 def acessar_caminho(context, caminho):
     registrar_resposta(context, context.cliente.get(caminho))

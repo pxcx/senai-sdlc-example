@@ -113,3 +113,88 @@ Feature: Paginar listagem
     And que existem 2 tarefas concluídas com o prefixo "Feita"
     When eu acesso "/?pagina=2"
     Then o contador exibe "25 tarefas pendentes"
+
+  @US-009.CA-06
+  Scenario: Criar leva à última página
+    Given que existem 20 tarefas pendentes com o prefixo "Tarefa"
+    And eu acesso a página principal
+    When eu crio a tarefa "Nova"
+    Then sou redirecionado para "/?filtro=todas&pagina=2"
+    And a paginação exibe "Página 2 de 2"
+    And a lista exibe a tarefa "Nova"
+
+  @US-009.CA-06
+  Scenario: Criar com filtro pendentes leva à última página do filtro
+    Given que existem 20 tarefas pendentes com o prefixo "Pendente"
+    And que existem 5 tarefas concluídas com o prefixo "Feita"
+    And eu acesso a página principal com o filtro "pendentes"
+    When eu crio a tarefa "Nova"
+    Then sou redirecionado para "/?filtro=pendentes&pagina=2"
+    And a lista exibe a tarefa "Nova"
+
+  @US-009.CA-06
+  Scenario: Criar com filtro concluídas não exibe a nova tarefa
+    Given que existem 3 tarefas concluídas com o prefixo "Feita"
+    And eu acesso a página principal com o filtro "concluidas"
+    When eu crio a tarefa "Nova"
+    Then sou redirecionado para "/?filtro=concluidas"
+    And a lista não exibe a tarefa "Nova"
+
+  @US-009.CA-07
+  Scenario: Concluir preserva a página
+    Given que existem 25 tarefas pendentes com o prefixo "Tarefa"
+    And eu acesso a página principal com o filtro "todas" na página 2
+    When eu aciono "Concluir" na tarefa "Tarefa 21"
+    Then sou redirecionado para "/?filtro=todas&pagina=2"
+    And a tarefa "Tarefa 21" é exibida como concluída
+
+  @US-009.CA-07
+  Scenario: Reabrir preserva a página e o filtro
+    Given que existem 25 tarefas concluídas com o prefixo "Feita"
+    And eu acesso a página principal com o filtro "concluidas" na página 2
+    When eu aciono "Reabrir" na tarefa "Feita 22"
+    Then sou redirecionado para "/?filtro=concluidas&pagina=2"
+    And a lista não exibe a tarefa "Feita 22"
+
+  @US-009.CA-07
+  Scenario: Editar preserva a página
+    Given que existem 25 tarefas pendentes com o prefixo "Tarefa"
+    And eu acesso a página principal com o filtro "todas" na página 2
+    When eu altero o título da tarefa "Tarefa 22" para "Editada"
+    Then sou redirecionado para "/?filtro=todas&pagina=2"
+    And a lista exibe a tarefa "Editada"
+
+  @US-009.CA-07
+  Scenario: Erro na edição mantém a página
+    Given que existem 25 tarefas pendentes com o prefixo "Tarefa"
+    And eu acesso a página principal com o filtro "todas" na página 2
+    When eu altero o título da tarefa "Tarefa 22" para "   "
+    Then a resposta tem status 400
+    And o formulário de edição mantém o filtro "todas" e a página 2
+
+  @US-009.CA-07
+  Scenario: Excluir preserva a página
+    Given que existem 25 tarefas pendentes com o prefixo "Tarefa"
+    And eu acesso a página principal com o filtro "todas" na página 2
+    When eu aciono "Excluir" na tarefa "Tarefa 21"
+    Then sou redirecionado para "/?filtro=todas&pagina=2"
+    And a lista não exibe a tarefa "Tarefa 21"
+    And a paginação exibe "Página 2 de 2"
+
+  @US-009.CA-07
+  Scenario: Página extinta após excluir mostra a última válida
+    Given que existem 21 tarefas pendentes com o prefixo "Tarefa"
+    And eu acesso a página principal com o filtro "todas" na página 2
+    When eu aciono "Excluir" na tarefa "Tarefa 21"
+    Then sou redirecionado para "/?filtro=todas&pagina=2"
+    And a lista exibe 20 tarefas
+    And a paginação não é exibida
+
+  @US-009.CA-07
+  Scenario: Limpar concluídas preserva a página
+    Given que existem 45 tarefas pendentes com o prefixo "Tarefa"
+    And que existem 2 tarefas concluídas com o prefixo "Feita"
+    And eu acesso a página principal com o filtro "todas" na página 2
+    When eu limpo as tarefas concluídas
+    Then sou redirecionado para "/?filtro=todas&pagina=2"
+    And a paginação exibe "Página 2 de 3"
