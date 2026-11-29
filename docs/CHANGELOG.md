@@ -17,6 +17,11 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [Docs] Validação 2026-11-29 — 2026-11-29
+
+- **Tipo:** validação
+- **Resumo:** APROVADO, 0 bloqueantes, 11 recomendações; planos de correção gerados: 0018, 0019, 0020, 0021.
+
 ## [0017] Ações da tarefa com ícones e menu "Mais ações" — 2026-11-29
 
 - **Plano:** [docs/plans/done/0017-acoes-da-tarefa-em-menu.md](plans/done/0017-acoes-da-tarefa-em-menu.md)
