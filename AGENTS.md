@@ -4,7 +4,7 @@ Guia de entrada para agentes de IA neste repositório. Leia apenas o que a taref
 
 ## O que é este projeto
 
-Todo List web simples, em pt-BR, para um único usuário local: Python 3.12 + Flask (renderização no servidor, sem JavaScript) + SQLite, testado com behave e pytest.
+Todo List web simples, em pt-BR, para um único usuário local: Python 3.12 + Flask (renderização no servidor, sem JavaScript, interface responsiva conforme `docs/mockups/`) + SQLite, testado com behave e pytest.
 
 ## Onde está cada coisa
 
