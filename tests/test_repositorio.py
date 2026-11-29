@@ -42,6 +42,28 @@ def test_listar_tarefas_por_estado(app):
         a = repository.criar_tarefa("a")
         b = repository.criar_tarefa("b")
         repository.alternar_tarefa(b)
-        assert [t["id"] for t in repository.listar_tarefas(None)] == [a, b]
-        assert [t["id"] for t in repository.listar_tarefas(False)] == [a]
-        assert [t["id"] for t in repository.listar_tarefas(True)] == [b]
+        assert [t["id"] for t in repository.listar_tarefas(None, limite=20, deslocamento=0)] == [
+            a,
+            b,
+        ]
+        assert [t["id"] for t in repository.listar_tarefas(False, limite=20, deslocamento=0)] == [a]
+        assert [t["id"] for t in repository.listar_tarefas(True, limite=20, deslocamento=0)] == [b]
+
+
+def test_listar_tarefas_limite_e_deslocamento(app):
+    with app.app_context():
+        ids = [repository.criar_tarefa(f"t{i}") for i in range(25)]
+        pagina2 = repository.listar_tarefas(None, limite=20, deslocamento=20)
+        assert [t["id"] for t in pagina2] == ids[20:]
+        assert len(repository.listar_tarefas(None, limite=20, deslocamento=0)) == 20
+
+
+def test_contar_tarefas(app):
+    with app.app_context():
+        repository.criar_tarefa("a")
+        repository.criar_tarefa("b")
+        c = repository.criar_tarefa("c")
+        repository.alternar_tarefa(c)
+        assert repository.contar_tarefas(None) == 3
+        assert repository.contar_tarefas(False) == 2
+        assert repository.contar_tarefas(True) == 1

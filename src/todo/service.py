@@ -1,8 +1,11 @@
 """Regras de negócio e validação das tarefas."""
 
+import math
+
 from todo import repository
 
 TAMANHO_MAXIMO_TITULO = 200
+TAMANHO_PAGINA = 20
 MSG_TITULO_OBRIGATORIO = "O título é obrigatório."
 MSG_TITULO_LONGO = "O título deve ter no máximo 200 caracteres."
 FILTROS = ("todas", "pendentes", "concluidas")
@@ -41,8 +44,35 @@ def criar_tarefa(titulo_bruto: str | None) -> int:
     return repository.criar_tarefa(validar_titulo(titulo_bruto))
 
 
-def listar_tarefas(filtro=None):
-    return repository.listar_tarefas(concluida_do_filtro(filtro))
+def contar_tarefas(filtro=None) -> int:
+    return repository.contar_tarefas(concluida_do_filtro(filtro))
+
+
+def calcular_total_paginas(total_tarefas: int) -> int:
+    return max(1, math.ceil(total_tarefas / TAMANHO_PAGINA))
+
+
+def total_paginas(filtro=None) -> int:
+    return calcular_total_paginas(contar_tarefas(filtro))
+
+
+def normalizar_pagina(valor, ultima: int | None = None) -> int:
+    try:
+        pagina = int(valor)
+    except (TypeError, ValueError):
+        return 1
+    pagina = max(pagina, 1)
+    if ultima is not None:
+        pagina = min(pagina, ultima)
+    return pagina
+
+
+def listar_tarefas(filtro=None, pagina: int = 1):
+    return repository.listar_tarefas(
+        concluida_do_filtro(filtro),
+        limite=TAMANHO_PAGINA,
+        deslocamento=(pagina - 1) * TAMANHO_PAGINA,
+    )
 
 
 def alternar_tarefa(tarefa_id: int) -> bool:

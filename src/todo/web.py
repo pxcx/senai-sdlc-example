@@ -7,18 +7,27 @@ from todo import service
 bp = Blueprint("web", __name__)
 
 
+@bp.app_template_global()
+def url_inicio(filtro, pagina=1):
+    parametros = {"filtro": filtro}
+    if pagina > 1:
+        parametros["pagina"] = pagina
+    return url_for("web.index", **parametros)
+
+
 def redirecionar_para_inicio(filtro_bruto):
-    return redirect(
-        url_for("web.index", filtro=service.normalizar_filtro(filtro_bruto)),
-        code=303,
-    )
+    return redirect(url_inicio(service.normalizar_filtro(filtro_bruto)), code=303)
 
 
-def _renderizar_inicio(filtro, *, erro=None, titulo_digitado="", status=200):
+def _renderizar_inicio(filtro, pagina_bruta=None, *, erro=None, titulo_digitado="", status=200):
+    total = service.total_paginas(filtro)
+    pagina = service.normalizar_pagina(pagina_bruta, total)
     return (
         render_template(
             "index.html",
-            tarefas=service.listar_tarefas(filtro),
+            tarefas=service.listar_tarefas(filtro, pagina),
+            pagina=pagina,
+            total_paginas=total,
             opcoes_filtro=service.OPCOES_FILTRO,
             filtro=filtro,
             pendentes=service.contar_pendentes(),
@@ -32,7 +41,9 @@ def _renderizar_inicio(filtro, *, erro=None, titulo_digitado="", status=200):
 
 @bp.get("/")
 def index():
-    return _renderizar_inicio(service.normalizar_filtro(request.args.get("filtro")))
+    return _renderizar_inicio(
+        service.normalizar_filtro(request.args.get("filtro")), request.args.get("pagina")
+    )
 
 
 @bp.post("/tarefas")

@@ -123,3 +123,27 @@ def test_limpar_concluidas_em_lote(app):
 )
 def test_concluida_do_filtro(filtro, esperado):
     assert service.concluida_do_filtro(filtro) is esperado
+
+
+@pytest.mark.parametrize(
+    ("valor", "total", "esperado"),
+    [
+        (None, 3, 1),
+        ("abc", 3, 1),
+        ("0", 3, 1),
+        ("-3", 3, 1),
+        ("1.5", 3, 1),
+        ("2", 3, 2),
+        ("99", 3, 3),
+        ("7", None, 7),
+    ],
+)
+def test_normalizar_pagina(valor, total, esperado):
+    assert service.normalizar_pagina(valor, total) == esperado
+
+
+@pytest.mark.parametrize(
+    ("total", "esperado"), [(0, 1), (1, 1), (20, 1), (21, 2), (40, 2), (41, 3)]
+)
+def test_calcular_total_paginas(total, esperado):
+    assert service.calcular_total_paginas(total) == esperado
