@@ -26,7 +26,8 @@
 
 > Convenções observáveis usadas nos CAs:
 > - A página principal é `GET /`. O filtro ativo é passado pela query string `filtro` com os valores `todas` (padrão), `pendentes` e `concluidas`.
-> - Toda ação de escrita é um formulário HTML `POST` que, em caso de sucesso, responde com redirecionamento (HTTP 303) para a página principal preservando o filtro ativo (padrão POST-redirect-GET).
+> - A listagem é paginada com 20 tarefas por página; a página é passada pela query string `pagina` (inteiro a partir de 1, padrão 1). Quando a página é 1, o parâmetro `pagina` é omitido das URLs geradas pela aplicação (ex.: `/?filtro=todas`).
+> - Toda ação de escrita é um formulário HTML `POST` que, em caso de sucesso, responde com redirecionamento (HTTP 303) para a página principal preservando o filtro ativo e a página (padrão POST-redirect-GET); a criação é a exceção quanto à página e leva à última página do filtro ativo (US-009.CA-06).
 > - Mensagens de erro de validação são exibidas na própria página, com status HTTP 400.
 
 ### [US-001] Criar tarefa
@@ -42,6 +43,7 @@
 - **[CA-03] Título vazio é rejeitado:** ao enviar um título vazio ou composto apenas por espaços, nenhuma tarefa é criada, a resposta tem status 400 e a página exibe a mensagem "O título é obrigatório.".
 - **[CA-04] Título longo é rejeitado:** ao enviar um título com mais de 200 caracteres (após o trim), nenhuma tarefa é criada, a resposta tem status 400, a página exibe a mensagem "O título deve ter no máximo 200 caracteres." e o campo de título mantém o texto digitado.
 - **[CA-05] Persistência entre reinícios:** uma tarefa criada continua listada após a aplicação ser reiniciada usando o mesmo arquivo de banco.
+- **[CA-06] Filtro preservado:** ao criar uma tarefa estando com o filtro `pendentes` ativo, o redirecionamento volta para `/?filtro=pendentes`.
 
 ### [US-002] Listar tarefas
 
@@ -53,7 +55,7 @@
 **Critérios de Aceitação:**
 - **[CA-01] Ordem de criação:** a página principal lista as tarefas na ordem em que foram criadas, da mais antiga (topo) para a mais nova.
 - **[CA-02] Estado visível:** cada tarefa exibe seu título e indica de forma distinguível no HTML se está pendente ou concluída (ex.: classe CSS `concluida` no item e rótulo do botão de alternância).
-- **[CA-03] Lista vazia:** quando não há tarefas a exibir, a página mostra a mensagem "Nenhuma tarefa por aqui." e o formulário de nova tarefa continua disponível.
+- **[CA-03] Lista vazia:** quando não há tarefas a exibir, seja porque não há tarefas cadastradas, seja porque nenhuma tarefa corresponde ao filtro ativo (ex.: `GET /?filtro=concluidas` havendo apenas tarefas pendentes), a página mostra a mensagem "Nenhuma tarefa por aqui." e o formulário de nova tarefa continua disponível.
 - **[CA-04] Conteúdo é exibido como texto:** um título contendo marcação HTML (ex.: `<script>alert(1)</script>`) é exibido literalmente como texto, escapado, sem ser interpretado como HTML.
 
 ### [US-003] Concluir e reabrir tarefa
@@ -66,7 +68,7 @@
 **Critérios de Aceitação:**
 - **[CA-01] Concluir tarefa pendente:** ao acionar "Concluir" em uma tarefa pendente, ela passa a ser exibida como concluída após o redirecionamento.
 - **[CA-02] Reabrir tarefa concluída:** ao acionar "Reabrir" em uma tarefa concluída, ela passa a ser exibida como pendente após o redirecionamento.
-- **[CA-03] Tarefa inexistente:** ao tentar alternar o estado de uma tarefa cujo id não existe, a resposta tem status 404 e exibe a página "Tarefa não encontrada.".
+- **[CA-03] Tarefa inexistente:** ao tentar alternar o estado de uma tarefa cujo id não existe ou não é numérico (ex.: `/tarefas/abc/alternar`), a resposta tem status 404 e exibe a página "Tarefa não encontrada.".
 - **[CA-04] Filtro preservado:** ao alternar uma tarefa estando com o filtro `pendentes` ativo, o redirecionamento volta para `/?filtro=pendentes`.
 
 ### [US-004] Editar título da tarefa
@@ -80,7 +82,8 @@
 - **[CA-01] Página de edição:** `GET /tarefas/<id>/editar` exibe um formulário com o título atual da tarefa preenchido.
 - **[CA-02] Edição com título válido:** ao salvar um novo título válido (1 a 200 caracteres após o trim), o sistema persiste a alteração, redireciona para a página principal e a tarefa aparece com o novo título, na mesma posição e com o mesmo estado (pendente/concluída).
 - **[CA-03] Validação na edição:** ao salvar um título vazio/só espaços ou com mais de 200 caracteres, o título não é alterado, a resposta tem status 400, a página de edição exibe a mesma mensagem de erro da US-001 (CA-03/CA-04) e o campo mantém o texto digitado.
-- **[CA-04] Tarefa inexistente:** acessar ou salvar a edição de um id inexistente responde com status 404 e a página "Tarefa não encontrada.".
+- **[CA-04] Tarefa inexistente:** acessar ou salvar a edição de um id inexistente ou não numérico (ex.: `/tarefas/abc/editar`) responde com status 404 e a página "Tarefa não encontrada.".
+- **[CA-05] Filtro preservado:** ao salvar a edição de uma tarefa estando com o filtro `pendentes` ativo, o redirecionamento volta para `/?filtro=pendentes`.
 
 ### [US-005] Excluir tarefa
 
@@ -91,7 +94,8 @@
 
 **Critérios de Aceitação:**
 - **[CA-01] Exclusão:** ao acionar "Excluir" em uma tarefa, ela é removida do banco sem pedir confirmação e não aparece mais na lista após o redirecionamento.
-- **[CA-02] Tarefa inexistente:** ao tentar excluir um id inexistente, a resposta tem status 404 e exibe a página "Tarefa não encontrada.".
+- **[CA-02] Tarefa inexistente:** ao tentar excluir um id inexistente ou não numérico (ex.: `/tarefas/abc/excluir`), a resposta tem status 404 e exibe a página "Tarefa não encontrada.".
+- **[CA-03] Filtro preservado:** ao excluir uma tarefa estando com o filtro `pendentes` ativo, o redirecionamento volta para `/?filtro=pendentes`.
 
 ### [US-006] Filtrar tarefas
 
@@ -128,6 +132,23 @@
 **Critérios de Aceitação:**
 - **[CA-01] Remoção em lote:** ao acionar "Limpar concluídas", todas as tarefas concluídas são removidas sem confirmação e as pendentes permanecem inalteradas.
 - **[CA-02] Botão condicional:** o botão "Limpar concluídas" só é exibido quando existe ao menos uma tarefa concluída.
+- **[CA-03] Filtro preservado:** ao acionar "Limpar concluídas" estando com o filtro `pendentes` ativo, o redirecionamento volta para `/?filtro=pendentes`.
+
+### [US-009] Paginar listagem
+
+**Narrativa:**
+- **Como** usuário local,
+- **Quero** ver a lista de tarefas dividida em páginas,
+- **Para** navegar com conforto mesmo quando acumulo muitas tarefas.
+
+**Critérios de Aceitação:**
+- **[CA-01] Página de 20 tarefas:** com 21 ou mais tarefas no filtro ativo, `GET /` exibe somente as 20 primeiras na ordem de criação, e `GET /?pagina=2` exibe as tarefas da 21ª à 40ª.
+- **[CA-02] Navegação entre páginas:** quando o filtro ativo tem mais de uma página, a página principal exibe o texto "Página X de Y", o link "Anterior" (ausente na primeira página) e o link "Próxima" (ausente na última página); os links levam à página vizinha preservando o filtro ativo. Com uma página só (inclusive lista vazia), nenhum desses elementos é exibido.
+- **[CA-03] Página inválida:** um valor de `pagina` não numérico ou menor que 1 é tratado como página 1, e um valor maior que o total de páginas é tratado como a última página; em todos os casos a resposta tem status 200.
+- **[CA-04] Paginação respeita o filtro:** o total de páginas e as tarefas de cada página consideram apenas as tarefas do filtro ativo, e os links de filtro levam sempre à página 1 do filtro escolhido.
+- **[CA-05] Contador independente da página:** o contador de pendentes (US-007) mostra o total de pendentes independentemente da página exibida.
+- **[CA-06] Criar leva à última página:** ao criar uma tarefa, o redirecionamento vai para a última página do filtro ativo (ex.: com 20 tarefas e o filtro `todas`, criar a 21ª redireciona para `/?filtro=todas&pagina=2`), onde a nova tarefa é exibida quando o filtro é `todas` ou `pendentes`.
+- **[CA-07] Página preservada nas demais ações:** ao concluir/reabrir, editar, excluir ou limpar concluídas estando na página P > 1, o redirecionamento volta para o mesmo filtro e para `pagina=P`; se, após a ação, a página P deixar de existir, é exibida a última página válida (conforme CA-03).
 
 ## 4. Requisitos funcionais
 
@@ -142,9 +163,10 @@
 | RF-007 | O sistema deve filtrar a listagem por `todas`, `pendentes` ou `concluidas` via query string `filtro`, tratando valores desconhecidos como `todas`. | US-006 |
 | RF-008 | O sistema deve exibir o total de tarefas pendentes com concordância de número. | US-007 |
 | RF-009 | O sistema deve permitir remover todas as tarefas concluídas em uma única ação. | US-008 |
-| RF-010 | Toda ação de escrita bem-sucedida deve responder com redirecionamento 303 para a página principal preservando o filtro ativo. | US-001, US-003, US-004, US-005, US-008 |
+| RF-010 | Toda ação de escrita bem-sucedida deve responder com redirecionamento 303 para a página principal preservando o filtro ativo e a página; a criação redireciona para a última página do filtro ativo. O parâmetro `pagina` é omitido quando vale 1. | US-001, US-003, US-004, US-005, US-008, US-009 |
 | RF-011 | Operações sobre id inexistente devem responder 404 com a página "Tarefa não encontrada.". | US-003, US-004, US-005 |
 | RF-012 | A interface deve funcionar integralmente sem JavaScript, apenas com links e formulários HTML, em pt-BR. | todas |
+| RF-013 | O sistema deve paginar a listagem com 20 tarefas por página via query string `pagina` (a partir de 1), com links "Anterior"/"Próxima" e o texto "Página X de Y", ajustando valores inválidos para a página 1 ou para a última página. | US-009 |
 
 ## 5. Requisitos não funcionais
 
@@ -162,12 +184,16 @@
 | RNF-008 | Performance | Criar, alternar, editar e excluir uma tarefa respondem em < 100 ms (mediana de 5 execuções) em máquina local. | Teste pytest de tempo |
 | RNF-009 | Qualidade | O código passa em `ruff check` e `ruff format --check` sem erros. | Comando de lint |
 | RNF-010 | Testabilidade | Testes usam banco SQLite temporário isolado por cenário/teste; nenhum teste depende de estado de outro. | Revisão; execução da suíte em ordem qualquer |
+| RNF-011 | Segurança | Toda dependência declarada no `pyproject.toml` tem limite superior de versão maior (no `ruff`, de versão minor), e as dependências travadas no `uv.lock` não têm vulnerabilidades conhecidas. | Comando "Auditoria de dependências" (`uv audit --locked`) sem achados; revisão do `pyproject.toml` |
+| RNF-012 | Segurança / Recursos | O corpo de qualquer requisição é limitado a 16 KiB (`MAX_CONTENT_LENGTH`); corpo maior responde 413 com a página em pt-BR "Requisição muito grande." e não altera dados. | Teste pytest enviando POST com corpo > 16 KiB |
+| RNF-013 | Segurança | Toda resposta HTTP inclui os cabeçalhos `Content-Security-Policy: default-src 'self'; frame-ancestors 'none'; form-action 'self'; base-uri 'none'`, `X-Frame-Options: DENY`, `X-Content-Type-Options: nosniff` e `Referrer-Policy: same-origin` (inclusive em respostas 303, 400, 404 e 413). | Teste pytest verificando os cabeçalhos em respostas de cada tipo |
+| RNF-014 | Recursos / Performance | A listagem lê do banco no máximo uma página de tarefas (20 linhas), com `LIMIT ? OFFSET ?` parametrizados, e obtém o total com `COUNT(*)`; nenhuma consulta carrega a tabela inteira para paginar em memória. | Revisão de código; teste unitário do repositório; RNF-007 continua valendo |
 
 ## 6. Premissas, restrições e dependências
 
 - **Premissas:** uso por um único usuário, na própria máquina; navegador moderno qualquer; volume de até alguns milhares de tarefas.
 - **Restrições:** Python 3.12 gerenciado por `uv`; sem JavaScript; sem serviços externos; textos da interface em pt-BR.
-- **Dependências:** Flask, Jinja2 (via Flask), Flask-WTF; dev: behave, pytest, beautifulsoup4, ruff. SQLite via biblioteca padrão (`sqlite3`).
+- **Dependências:** Flask, Jinja2 (via Flask), Flask-WTF; dev: behave, pytest, beautifulsoup4, ruff. SQLite via biblioteca padrão (`sqlite3`). Todas com limite superior de versão (RNF-011). A auditoria de dependências (`uv audit`) consulta a base OSV e exige acesso à rede.
 
 ## 7. Fora de escopo
 
@@ -179,3 +205,4 @@
 - Internacionalização (somente pt-BR).
 - Desfazer exclusão e confirmação de exclusão.
 - Deploy, empacotamento para produção ou exposição na internet.
+- Links numerados de página e tamanho de página configurável pelo usuário.

@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [Docs] Sugestões da validação 2026-11-28 e paginação — 2026-11-28
+
+- **Tipo:** design
+- **Resumo:** Endereça as 12 recomendações da validação de 2026-11-28. Novos CAs "Filtro preservado" (US-001.CA-06, US-004.CA-05, US-005.CA-03, US-008.CA-03); US-002.CA-03, US-003.CA-03, US-004.CA-04 e US-005.CA-02 alterados. Nova US-009 (paginação, CA-01 a CA-07), RF-013 novo e RF-010 alterado. Novos RNF-011 (versões e `uv audit`), RNF-012 (limite de 16 KiB / 413), RNF-013 (cabeçalhos de segurança) e RNF-014 (consulta paginada).
+  Novas ADR-0007 (testes acessam o SQLite), ADR-0008 (cabeçalhos via `after_request`) e ADR-0009 (paginação `LIMIT`/`OFFSET`); ADR-0006 ajustada para `extensions.py`; comando "Auditoria de dependências" adicionado. Planos gerados: 0009–0013.
+
 ## [Docs] Validação 2026-11-28 — 2026-11-28
 
 - **Tipo:** validação

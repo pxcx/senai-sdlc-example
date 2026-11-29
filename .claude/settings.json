@@ -5,6 +5,7 @@
   "permissions": {
     "allow": [
       "Bash(uv sync:*)",
+      "Bash(uv audit:*)",
       "Bash(uv run pytest:*)",
       "Bash(uv run behave:*)",
       "Bash(uv run ruff:*)",
