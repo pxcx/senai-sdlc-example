@@ -1,6 +1,14 @@
 {
+  "extraKnownMarketplaces": {
+    "senai-sdlc": {
+      "source": {
+        "source": "github",
+        "repo": "pxcx/senai-sdlc"
+      }
+    }
+  },
   "enabledPlugins": {
-    "senai-sdlc@senai-sdlc-local": true
+    "senai-sdlc@senai-sdlc": true
   },
   "permissions": {
     "allow": [
