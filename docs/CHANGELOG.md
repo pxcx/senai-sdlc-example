@@ -17,6 +17,11 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [Docs] Validação 2026-11-28 — 2026-11-28
+
+- **Tipo:** validação
+- **Resumo:** APROVADO, 0 bloqueantes, 12 recomendações; nenhum plano de correção gerado.
+
 ## [0008] Limpar concluídas — 2026-11-28
 
 - **Plano:** [docs/plans/done/0008-limpar-concluidas.md](plans/done/0008-limpar-concluidas.md)
