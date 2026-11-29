@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0010] Cobertura BDD: filtro preservado, fronteiras e ids não numéricos — 2026-11-28
+
+- **Plano:** [docs/plans/done/0010-cobertura-bdd-filtro-fronteiras-e-ids.md](plans/done/0010-cobertura-bdd-filtro-fronteiras-e-ids.md)
+- **Cobre:** US-001.CA-01, US-001.CA-06, US-002.CA-03, US-003.CA-03, US-004.CA-02, US-004.CA-03, US-004.CA-04, US-004.CA-05, US-005.CA-02, US-005.CA-03, US-008.CA-03
+- **Resumo:** Novos cenários BDD para o filtro preservado ao criar, editar, excluir e limpar, para a lista vazia por filtro, para os títulos de 1 e 200 caracteres, para o título vazio na edição e para ids não numéricos ao alternar e excluir. O cenário de remoção em lote com filtro passa a ter a tag US-008.CA-03. O código de produção não mudou.
+
 ## [0009] Extensões e tradução do filtro no serviço — 2026-11-28
 
 - **Plano:** [docs/plans/done/0009-extensoes-e-filtro-no-servico.md](plans/done/0009-extensoes-e-filtro-no-servico.md)
