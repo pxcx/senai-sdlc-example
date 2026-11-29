@@ -17,6 +17,12 @@ Cada plano implementado gera uma entrada; PRs de design e de validação entram 
 - **Resumo:** <o que mudou nos documentos>
 -->
 
+## [0012] Paginar listagem — 2026-11-28
+
+- **Plano:** [docs/plans/done/0012-paginar-listagem.md](plans/done/0012-paginar-listagem.md)
+- **Cobre:** US-009.CA-01, US-009.CA-02, US-009.CA-03, US-009.CA-04, US-009.CA-05
+- **Resumo:** A listagem mostra 20 tarefas por página via `?pagina=N`, com "Página X de Y" e links Anterior/Próxima que preservam o filtro. Valores inválidos de página são ajustados para a primeira ou a última página. A paginação considera só o filtro ativo, e o contador de pendentes não depende da página.
+
 ## [0011] Endurecimento de segurança: versões, limite de corpo e cabeçalhos — 2026-11-28
 
 - **Plano:** [docs/plans/done/0011-endurecimento-de-seguranca.md](plans/done/0011-endurecimento-de-seguranca.md)
