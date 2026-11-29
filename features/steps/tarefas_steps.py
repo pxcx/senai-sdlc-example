@@ -339,3 +339,13 @@ def link_filtro_leva_a(context, rotulo, caminho):
             assert link["href"] == caminho, link["href"]
             return
     raise AssertionError(f"link de filtro {rotulo!r} não encontrado")
+
+
+@then('o formulário de edição mantém o filtro "{filtro}" e a página {pagina:d}')
+def formulario_edicao_mantem(context, filtro, pagina):
+    formulario = context.pagina.select_one("form#form-editar")
+    assert formulario is not None, "formulário de edição não encontrado"
+    campo_filtro = formulario.select_one('input[name="filtro"]')
+    campo_pagina = formulario.select_one('input[name="pagina"]')
+    assert campo_filtro is not None and campo_filtro.get("value") == filtro, campo_filtro
+    assert campo_pagina is not None and campo_pagina.get("value") == str(pagina), campo_pagina

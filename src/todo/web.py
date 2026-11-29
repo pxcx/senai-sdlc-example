@@ -7,16 +7,29 @@ from todo import service
 bp = Blueprint("web", __name__)
 
 
-@bp.app_template_global()
-def url_inicio(filtro, pagina=1):
+def _parametros_inicio(filtro, pagina):
     parametros = {"filtro": filtro}
     if pagina > 1:
         parametros["pagina"] = pagina
-    return url_for("web.index", **parametros)
+    return parametros
 
 
-def redirecionar_para_inicio(filtro_bruto):
-    return redirect(url_inicio(service.normalizar_filtro(filtro_bruto)), code=303)
+@bp.app_template_global()
+def url_inicio(filtro, pagina=1):
+    return url_for("web.index", **_parametros_inicio(filtro, pagina))
+
+
+@bp.app_template_global()
+def url_edicao(tarefa_id, filtro, pagina=1):
+    return url_for("web.editar", tarefa_id=tarefa_id, **_parametros_inicio(filtro, pagina))
+
+
+def redirecionar_para_inicio(filtro_bruto, pagina=1):
+    return redirect(url_inicio(service.normalizar_filtro(filtro_bruto), pagina), code=303)
+
+
+def _pagina_do_formulario():
+    return service.normalizar_pagina(request.form.get("pagina"))
 
 
 def _renderizar_inicio(filtro, pagina_bruta=None, *, erro=None, titulo_digitado="", status=200):
@@ -53,15 +66,21 @@ def criar():
     try:
         service.criar_tarefa(titulo)
     except service.ErroValidacao as e:
-        return _renderizar_inicio(filtro, erro=e.mensagem, titulo_digitado=titulo, status=400)
-    return redirecionar_para_inicio(filtro)
+        return _renderizar_inicio(
+            filtro,
+            request.form.get("pagina"),
+            erro=e.mensagem,
+            titulo_digitado=titulo,
+            status=400,
+        )
+    return redirecionar_para_inicio(filtro, service.total_paginas(filtro))
 
 
 @bp.post("/tarefas/<int:tarefa_id>/alternar")
 def alternar(tarefa_id):
     if not service.alternar_tarefa(tarefa_id):
         abort(404)
-    return redirecionar_para_inicio(request.form.get("filtro"))
+    return redirecionar_para_inicio(request.form.get("filtro"), _pagina_do_formulario())
 
 
 @bp.get("/tarefas/<int:tarefa_id>/editar")
@@ -70,8 +89,14 @@ def editar(tarefa_id):
     if tarefa is None:
         abort(404)
     filtro = service.normalizar_filtro(request.args.get("filtro"))
+    pagina = service.normalizar_pagina(request.args.get("pagina"))
     return render_template(
-        "editar.html", tarefa=tarefa, filtro=filtro, titulo_digitado=tarefa["titulo"], erro=None
+        "editar.html",
+        tarefa=tarefa,
+        filtro=filtro,
+        pagina=pagina,
+        titulo_digitado=tarefa["titulo"],
+        erro=None,
     )
 
 
@@ -82,29 +107,35 @@ def salvar_edicao(tarefa_id):
         abort(404)
     titulo = request.form.get("titulo", "")
     filtro = service.normalizar_filtro(request.form.get("filtro"))
+    pagina = _pagina_do_formulario()
     try:
         service.editar_titulo(tarefa_id, titulo)
     except service.ErroValidacao as e:
         return (
             render_template(
-                "editar.html", tarefa=tarefa, filtro=filtro, titulo_digitado=titulo, erro=e.mensagem
+                "editar.html",
+                tarefa=tarefa,
+                filtro=filtro,
+                pagina=pagina,
+                titulo_digitado=titulo,
+                erro=e.mensagem,
             ),
             400,
         )
-    return redirecionar_para_inicio(filtro)
+    return redirecionar_para_inicio(filtro, pagina)
 
 
 @bp.post("/tarefas/<int:tarefa_id>/excluir")
 def excluir(tarefa_id):
     if not service.excluir_tarefa(tarefa_id):
         abort(404)
-    return redirecionar_para_inicio(request.form.get("filtro"))
+    return redirecionar_para_inicio(request.form.get("filtro"), _pagina_do_formulario())
 
 
 @bp.post("/tarefas/limpar-concluidas")
 def limpar_concluidas():
     service.limpar_concluidas()
-    return redirecionar_para_inicio(request.form.get("filtro"))
+    return redirecionar_para_inicio(request.form.get("filtro"), _pagina_do_formulario())
 
 
 @bp.app_errorhandler(404)

@@ -10,6 +10,7 @@
 <form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="filtro" value="{{ filtro }}">
+  <input type="hidden" name="pagina" value="{{ pagina }}">
   <label for="titulo">Nova tarefa</label>
   <input type="text" id="titulo" name="titulo" value="{{ titulo_digitado }}">
   <button type="submit">Adicionar</button>
@@ -22,12 +23,14 @@
     <form class="form-alternar" method="post" action="{{ url_for('web.alternar', tarefa_id=tarefa.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="filtro" value="{{ filtro }}">
+      <input type="hidden" name="pagina" value="{{ pagina }}">
       <button type="submit" class="alternar">{{ 'Reabrir' if tarefa.concluida else 'Concluir' }}</button>
     </form>
-    <a class="editar" href="{{ url_for('web.editar', tarefa_id=tarefa.id, filtro=filtro) }}">Editar</a>
+    <a class="editar" href="{{ url_edicao(tarefa.id, filtro, pagina) }}">Editar</a>
     <form class="form-excluir" method="post" action="{{ url_for('web.excluir', tarefa_id=tarefa.id) }}">
       <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
       <input type="hidden" name="filtro" value="{{ filtro }}">
+      <input type="hidden" name="pagina" value="{{ pagina }}">
       <button type="submit" class="excluir">Excluir</button>
     </form>
   </li>
@@ -47,6 +50,7 @@
 <form id="form-limpar-concluidas" method="post" action="{{ url_for('web.limpar_concluidas') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="filtro" value="{{ filtro }}">
+  <input type="hidden" name="pagina" value="{{ pagina }}">
   <button type="submit">Limpar concluídas</button>
 </form>
 {% endif %}

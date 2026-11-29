@@ -5,10 +5,11 @@
 <form id="form-editar" method="post" action="{{ url_for('web.salvar_edicao', tarefa_id=tarefa.id) }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="filtro" value="{{ filtro }}">
+  <input type="hidden" name="pagina" value="{{ pagina }}">
   <label for="titulo">Título</label>
   <input type="text" id="titulo" name="titulo" value="{{ titulo_digitado }}">
   <button type="submit">Salvar</button>
 </form>
 {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
-<p><a href="{{ url_for('web.index', filtro=filtro) }}">Cancelar</a></p>
+<p><a href="{{ url_inicio(filtro, pagina) }}">Cancelar</a></p>
 {% endblock %}
