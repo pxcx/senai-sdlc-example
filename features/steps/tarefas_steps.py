@@ -191,16 +191,22 @@ def lista_nao_exibe_tarefa(context, titulo):
         assert span.get_text() != titulo, f"tarefa {titulo!r} não deveria estar na lista"
 
 
+def _rotulo_filtro(link):
+    rotulo = link.select_one(".rotulo")
+    assert rotulo is not None, "link de filtro sem elemento .rotulo"
+    return rotulo.get_text(strip=True)
+
+
 @then('o filtro ativo é "{rotulo}"')
 def filtro_ativo(context, rotulo):
     ativos = context.pagina.select("nav.filtros a.filtro.ativo")
     assert len(ativos) == 1, f"esperado 1 filtro ativo, obtido {len(ativos)}"
-    assert ativos[0].get_text(strip=True) == rotulo, ativos[0].get_text(strip=True)
+    assert _rotulo_filtro(ativos[0]) == rotulo, _rotulo_filtro(ativos[0])
 
 
 @then('são exibidos os links de filtro "{a}", "{b}" e "{c}"')
 def links_de_filtro(context, a, b, c):
-    textos = [x.get_text(strip=True) for x in context.pagina.select("nav.filtros a.filtro")]
+    textos = [_rotulo_filtro(x) for x in context.pagina.select("nav.filtros a.filtro")]
     assert textos == [a, b, c], textos
 
 
@@ -335,7 +341,7 @@ def link_paginacao_oculto(context, rotulo):
 @then('o link de filtro "{rotulo}" leva a "{caminho}"')
 def link_filtro_leva_a(context, rotulo, caminho):
     for link in context.pagina.select("nav.filtros a.filtro"):
-        if link.get_text(strip=True) == rotulo:
+        if _rotulo_filtro(link) == rotulo:
             assert link["href"] == caminho, link["href"]
             return
     raise AssertionError(f"link de filtro {rotulo!r} não encontrado")

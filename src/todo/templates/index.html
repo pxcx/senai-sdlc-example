@@ -1,19 +1,23 @@
 {% extends "base.html" %}
-{% block conteudo %}
-<h1>Tarefas</h1>
-<nav class="filtros">
+{% block classe_pagina %}pagina-inicio{% endblock %}
+{% block lateral %}
+<nav class="filtros" aria-label="Filtros">
   {% for valor, rotulo in opcoes_filtro %}
-  <a class="filtro{% if filtro == valor %} ativo{% endif %}" href="{{ url_for('web.index', filtro=valor) }}">{{ rotulo }}</a>
+  <a class="filtro{% if filtro == valor %} ativo{% endif %}" href="{{ url_for('web.index', filtro=valor) }}"{% if filtro == valor %} aria-current="page"{% endif %}><span class="rotulo">{{ rotulo }}</span></a>
   {% endfor %}
 </nav>
 <p class="contador">{{ pendentes }} {{ 'tarefa pendente' if pendentes == 1 else 'tarefas pendentes' }}</p>
+{% endblock %}
+{% block conteudo %}
+<header class="cabecalho"><h1>Tarefas</h1></header>
+<main class="corpo">
 <form id="form-nova-tarefa" method="post" action="{{ url_for('web.criar') }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
   <input type="hidden" name="filtro" value="{{ filtro }}">
   <input type="hidden" name="pagina" value="{{ pagina }}">
-  <label for="titulo">Nova tarefa</label>
-  <input type="text" id="titulo" name="titulo" value="{{ titulo_digitado }}">
-  <button type="submit">Adicionar</button>
+  <label for="titulo" class="visualmente-oculto">Nova tarefa</label>
+  <input type="text" id="titulo" name="titulo" value="{{ titulo_digitado }}" placeholder="O que você precisa fazer?">
+  <button type="submit" class="adicionar"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg><span class="adicionar-texto">Adicionar</span></button>
 </form>
 {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
 {% if tarefas %}
@@ -54,4 +58,5 @@
   <button type="submit">Limpar concluídas</button>
 </form>
 {% endif %}
+</main>
 {% endblock %}

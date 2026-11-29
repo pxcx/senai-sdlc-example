@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 {% block titulo %}Editar tarefa{% endblock %}
 {% block conteudo %}
+<main class="corpo">
 <h1>Editar tarefa</h1>
 <form id="form-editar" method="post" action="{{ url_for('web.salvar_edicao', tarefa_id=tarefa.id) }}">
   <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
@@ -12,4 +13,5 @@
 </form>
 {% if erro %}<p class="erro" role="alert">{{ erro }}</p>{% endif %}
 <p><a href="{{ url_inicio(filtro, pagina) }}">Cancelar</a></p>
+</main>
 {% endblock %}
